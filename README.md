@@ -11,7 +11,7 @@ Both consume the shared [`astp-docs`](https://github.com/scorched-earth-labs/ast
 chunks, so the two heads can't drift. This repo serves **only** the open corpus;
 the proprietary corpus is a separate, private server.
 
-This release serves **SPEC 7.0.0**, vendored from astp commit `a1127ae`. Each
+This release serves **SPEC 7.0.1**, vendored from astp commit `a37409a`. Each
 release pins one snapshot of the protocol docs; the exact commit and file list
 ship in the package as `corpus/open/vendor_manifest.json`.
 

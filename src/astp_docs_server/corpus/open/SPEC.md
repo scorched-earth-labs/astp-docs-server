@@ -1,9 +1,9 @@
 # ASTP — AI State Tree Protocol Specification
 
-**Version:** 7.0.0
-**Status:** Stable — ratified in Episode of Record `a2aa7ef2-8775-4ad7-964e-9678f712796b` (below)
+**Version:** 7.0.1
+**Status:** Stable — errata to 7.0.0, released by pull request as `GOVERNANCE.md` provides for a PATCH; 7.0.0 is ratified in Episode of Record `a2aa7ef2-8775-4ad7-964e-9678f712796b` (below)
 **Authors:** Scorched Earth Labs
-**Date:** 2026-10-20
+**Date:** 2026-12-11
 **Supersedes:** [`SPEC-v6.md`](./docs/history/SPEC-v6.md) (6.0.2); earlier, [`SPEC-v5.md`](./docs/history/SPEC-v5.md) (5.2.0), [`SPEC-v4.md`](./docs/history/SPEC-v4.md) (4.5.0), [`SPEC-v3.md`](./docs/history/SPEC-v3.md) (3.5.1) and [`SPEC-v1.md`](./docs/history/SPEC-v1.md) (0.1.0-draft)
 **Change history:** [`CHANGELOG.md`](./CHANGELOG.md)
 **Versioning policy:** [`VERSIONING.md`](./VERSIONING.md)
@@ -20,6 +20,8 @@ The full normative protocol is defined in this document's body. The `Version` fi
 **What 7.0.0 is.** Layer 3 is outside every Spine hash, and 6.0.2 let that cryptographic isolation stand in for a governance one: G-1 refused Segment and Signal commits against a frozen Episode but was silent on Layer 3, so a workflow could be declared, and its steps recorded, against an Episode that had already closed. 7.0.0 extends G-1 to every Layer 3 creation write, checked on each write (G-1; §21 §9, L3-I6), and states in §21 §2 that hash isolation is not governance isolation. It is MAJOR because an implementation that accepted such writes was conformant to the letter of 6.0.2 and is not conformant to 7.0.0. No construction, preimage or vector of Layers 1 and 2 changes, and nothing sealed under any earlier version is affected. Nodes written under 6.0.2 against a frozen Episode remain where they are (L3-I3).
 
 **Episode of Record.** `VERSIONING.md` requires a ratifying Episode of Record for each MAJOR release. The Episode of Record for 7.0.0 is `a2aa7ef2-8775-4ad7-964e-9678f712796b` ("SPEC.md 7.0.0 Episode of Record"). It ratifies this document as a whole by content digest, together with `PROTOCOL-CONFORMANCE.md` 1.1.0 and `PATENTS.md` 1.1.0, and none of the three is edited after the seal, so the ratified digest, the digest of this file and the digest `PATENTS.md` §4.1 pledges against are one value ([`docs/RATIFICATION-7.0.0.md`](./docs/RATIFICATION-7.0.0.md)). The Episode of Record for 6.0.0 is `80e5a2dd-3d9f-45d0-abfb-6489c8caf1b8` ("6.0.0 Episode of Record", sealed 2026-09-22 under `spine_algorithm_version` 2, `episode_root_hash` `45cd50c5d34c6d1ec49fa9a6fd7989036e2d91d624f66e9eb8e93c9904f27d3e`). It ratifies the amendment text [`docs/history/SPEC-6.0.0-DRAFT-context-commitment.md`](./docs/history/SPEC-6.0.0-DRAFT-context-commitment.md) (draft.2) at commit `4ec1de1` by content digest — SHA3-256 `2d96f27949715118a3c9b6a2a431ff6df009de37bf8c9d2a39907cd6d9c5647c` — together with the reference vectors [`vectors/6.0.0/context-commitment.json`](./vectors/6.0.0/context-commitment.json) (SHA3-256 `f493080713fc1de58ae11e5c4891e524ba98c70510a93f3eb045eeeb1ba4e3ae`); the ratification statement is Segment 18 of the Episode, completed by codicil `9bcc9240-4221-4ab6-a63c-3172e65815fe`, and the amendment was folded into this document after the seal ([`docs/RATIFICATION-6.0.0.md`](./docs/RATIFICATION-6.0.0.md)). An exported proof of record, verifiable with this package alone, is published under [`docs/proofs/`](./docs/proofs/). The Episode of Record for 5.0.0 is `ce3f569c-9cdc-4a3d-913a-b9d8573d9a28` ("5.0.0 Episode of Record", sealed 2026-09-18 under `spine_algorithm_version` 1, `episode_root_hash` `3649bff4b96a17c99bb108ec23f4e6f8e41a455d9d38c98d6f32111800afe48a`). It ratifies the text of this document at commit `44f764e` by content digest — SHA3-256 `c2e13d0ee60f7db95d185ec2f8079d38c9f087f7168a3b613aada6bc0a6b8a8d` of the `-draft`-suffixed file; the suffix was stripped and this paragraph written after the seal, and no normative sentence changed ([`docs/RATIFICATION-5.0.0.md`](./docs/RATIFICATION-5.0.0.md)). The Episode of Record for 4.0.0 is `458fb62b-faee-4e42-9f92-c63187c1b59a` ("Episode of Record — ASTP 4.0.0 ledgering obligations (G-39)", sealed 2026-08-22 under `spine_algorithm_version` 1, `ordering_version` 1). Its sealed root reproduces from its stored nodes. Exported proofs of record for both Episodes, verifiable with this package alone, are published under [`docs/proofs/`](./docs/proofs/).
+
+**What 7.0.1 is.** Errata to 7.0.0: wording in §21 only (§3, §7, §8, §11 and the names of §21's appendices), so that the normative text names no implementation. No requirement changes, so an implementation conformant to 7.0.1 is conformant to 7.0.0 and the reverse. As a PATCH it is released by pull request under `GOVERNANCE.md` and is not separately ratified. The statement above that the ratified, published and pledged digests are one value is a statement about 7.0.0: `PATENTS.md` §4.1 and `PROTOCOL-CONFORMANCE.md` identify 7.0.0 by its digest and do not list 7.0.1.
 
 **Conventions.** The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC 2119] [RFC 8174] when, and only when, they appear in all capitals, as shown here.
 
@@ -2864,7 +2866,7 @@ A second invariant governs **who** may write Layer 3:
 
 A CIA is a protocol-level role, not a specific implementation technology. The CIA for `WorkflowDeclaration` in a workspace may be:
 
-- An MCP server (as in the reference deployment — its adapter guide, `IMPLEMENTATION-LAYER3.md` §6.4, ships with that adapter),
+- A server process that agents reach over a tool protocol such as MCP,
 - An in-process module of a single-process implementation,
 - A network-attached daemon with cryptographic identity,
 - Any other entity that the workspace's `ConformanceDeclaration` names.
@@ -2876,7 +2878,7 @@ What matters is that **the CIA is unique** for a given (workspace, node type) pa
 - Cryptographic identity (writes are signed by the CIA's key; non-CIA writes fail signature verification).
 - Audit-detection (writes by non-CIA principals are admitted but flagged in the audit chain as `WIRE_VIOLATION`, which conforming verifiers reject).
 
-A workspace MAY designate **the same CIA for all three Layer 3 node types**, and the reference implementation does so. A workspace MAY also designate **distinct CIAs per node type** — for example, one authority writes WorkflowDeclarations under organizational policy review, while another writes ExecutionNodes from a high-throughput operational substrate. The protocol permits either; the audit chain records which CIA wrote each record (§11).
+A workspace MAY designate **the same CIA for all three Layer 3 node types**. A workspace MAY also designate **distinct CIAs per node type** — for example, one authority writes WorkflowDeclarations under organizational policy review, while another writes ExecutionNodes from a high-throughput operational substrate. The protocol permits either; the audit chain records which CIA wrote each record (§11).
 
 > **Conformance G-36 (CIA Declaration).** Every conforming workspace's `ConformanceDeclaration` MUST name the CIA for each Layer 3 node type, identify the enforcement mechanism, and commit to the chosen mechanism in the wire tier. Changes to CIA assignment are protocol events that MUST be recorded in the audit chain (event type: `CIA_DESIGNATION_CHANGED`, deferred to a future amendment if/when CIA changes prove non-rare).
 
@@ -3035,7 +3037,7 @@ All Layer 3 → Layer 1/2 references are by `node_id` (UUID). No Layer 3 field i
 | `INVOKED_WITHIN` | `SkillInvocation` | `ExecutionNode` | many-to-one | REQUIRED | Skill's step parent |
 | `SKILL_PRECEDES` | `SkillInvocation` | `SkillInvocation` | one-to-one | OPTIONAL | Skill chaining within a step |
 
-The edge **names** above are normative at the protocol level. Edge **storage format** is adapter-defined: implementations using a graph database MAY store them as native edges; implementations using a relational database MAY store them as foreign keys; implementations using a document store MAY store them as embedded reference arrays. Whatever the storage, conforming implementations MUST expose query paths equivalent to the seven edges (see Appendix A for reference patterns).
+The edge **names** above are normative at the protocol level. Edge **storage format** is adapter-defined: implementations using a graph database MAY store them as native edges; implementations using a relational database MAY store them as foreign keys; implementations using a document store MAY store them as embedded reference arrays. Whatever the storage, conforming implementations MUST expose query paths equivalent to the seven edges. (Appendix 21-A, which is non-normative, points to one adapter's query patterns.)
 
 **Edge property normativity.** Edge property *names* are normative where given (e.g., `PRECEDES` carries `sequence_gap: Integer` and `edge_type: SEQUENTIAL | CONDITIONAL | PARALLEL`). Edge property *types* are normative. Additional implementation-specific edge properties are permitted but MUST NOT alter the semantics of the seven core edges.
 
@@ -3069,15 +3071,15 @@ preimage = (
 content_hash = SHA3-256(preimage).hex()
 ```
 
-**Form B — Ordered JSON, used by the reference implementation (with SHA3-256):**
+**Form B — Ordered JSON (SHA3-256).** This is the reference implementation's choice, shown for illustration only.
 
 ```
-payload = {field: value for each immutable field, in the declared preimage order}
-canonical = json.dumps(payload, sort_keys=False, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-content_hash = SHA3-256(canonical).hex()
+payload      = JSON object of the immutable-and-hashable fields, keys in the declared preimage order
+canonical    = UTF-8 bytes of payload, no insignificant whitespace, non-ASCII characters unescaped
+content_hash = SHA3-256(canonical), lowercase hex
 ```
 
-(The reference implementation uses **SHA3-256** and **declared field order** — not SHA-256 or key-sorting — consistent with the protocol's SHA3-256 commitment in §5. Per this section the byte-form remains implementation-open; a different conforming implementation MAY choose SHA-256 or key-sorted JSON, provided it is internally consistent.)
+(Neither form is normative. SPEC §5.1 does not govern Layer 3 digests: under this section the byte form, including the hash function, is the implementation's to choose and to document under W-L3-3. Another conforming implementation MAY use, for example, SHA-256 or key-sorted JSON, provided it is internally consistent.)
 
 Both forms satisfy W-L3-1, W-L3-2, and W-L3-3. An implementation choosing Form A and an implementation choosing Form B will produce **different hashes for the same field values** — this is intentional and acceptable. Cross-implementation hash equivalence is not a protocol requirement at Layer 3; cross-implementation *verifiability* is, and is achieved via the documented serialization, not via a single canonical hash function.
 
@@ -3143,7 +3145,7 @@ Layer 3 writes are anchored to the protocol's audit chain by four new `Cognitive
 | `SKILL_INVOKED` | `SkillInvocation` creation | `skill_invocation_id`, `execution_node_id`, `workflow_id`, `episode_id`, `skill_id`, `skill_source`, `invoked_by`, `invoked_at`, `status`, `content_hash`, `cia_identifier` | Audit store, append-only |
 | `WORKFLOW_CLOSED` | `close_workflow` operation (§10) | `workflow_id`, `final_status`, `status_updated_at`, `error_detail` (nullable), `cia_identifier` | Audit store, append-only |
 
-**Audit chain integrity.** Each Layer 3 audit event is hash-chained per the existing protocol convention: each record carries `prev_audit_hash` pointing at the preceding record in its chain, and records form an append-only sequence per workspace (or per chain-key as the implementation declares). The chain key for Layer 3 events MAY be the `episode_id` (reference implementation choice) or any other declared key, provided the implementation documents the choice in its `ConformanceDeclaration` and is consistent within a workspace.
+**Audit chain integrity.** Each Layer 3 audit event is hash-chained per the existing protocol convention: each record carries `prev_audit_hash` pointing at the preceding record in its chain, and records form an append-only sequence per workspace (or per chain-key as the implementation declares). The chain key for Layer 3 events is an implementation choice (for example, the workspace or the `episode_id`), provided the implementation documents the choice in its `ConformanceDeclaration` and is consistent within a workspace.
 
 **`cia_identifier` is mandatory in every Layer 3 audit event.** The principal that performed the write — the workspace's designated CIA for that node type — MUST be recorded. This is what makes the sole-writer principle (§3) verifiable: a verifier walking the audit chain can confirm that every L3 write was performed by the declared CIA, and that no other principal contributed.
 
@@ -3186,13 +3188,13 @@ Three protocol surfaces touched by this amendment are explicitly deferred to fut
 
 ---
 
-### Appendix A — Reference Adapter Notes (Non-Normative)
+### Appendix 21-A — Reference Adapter Notes (Non-Normative)
 
 This specification does not describe any particular storage provider. One complete adapter path for Layer 3 — edge storage, suggested indexes, forensic query patterns, and how a deployment designates and enforces its Cognitive Implementation Authority — is described in the reference deployment's adapter guide (`IMPLEMENTATION-LAYER3.md` §6), which ships with that adapter rather than with this specification. That material is non-normative: conforming implementations need not adopt any of it.
 
 ---
 
-### Appendix B — Conformance Checklist
+### Appendix 21-B — Conformance Checklist
 
 A conforming Layer 3 implementation MUST:
 

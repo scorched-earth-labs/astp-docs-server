@@ -2,7 +2,34 @@
 
 All notable changes to ASTP (the AI State Tree Protocol). Version numbering follows [VERSIONING.md](./VERSIONING.md).
 
-## [Unreleased]
+## [7.0.1] — 2026-12-11
+
+**PATCH.** Errata: §21 states its requirements without naming an implementation. No requirement changes. Released by pull request under `GOVERNANCE.md`; not separately ratified. `PATENTS.md` §4.1 and `PROTOCOL-CONFORMANCE.md` are unchanged and continue to identify 7.0.0 by digest; they do not list 7.0.1. `CONFORMANCE-LAYER3.md` moves to 1.3.0.
+
+### Changed
+- [`SPEC.md`](./SPEC.md) §21, implementation-neutral wording:
+  - **§8 Form B** is marked as the reference implementation's choice, for illustration only. The claim that Layer 3 hashing follows §5's SHA3-256 commitment is removed, because §5.1 excludes Layer 3. The byte form, including the hash function, is the implementation's to choose and document.
+  - **§11:** the chain key is an implementation choice, with `episode_id` as an example rather than the reference's choice.
+  - **§3:** the CIA examples no longer cite the reference deployment.
+  - **§7:** the query-path MUST no longer points to an adapter guide for its patterns.
+  - **Appendices:** §21's appendices are renamed 21-A and 21-B, so they can't be confused with §20's Appendix A and Appendix B.
+- [`CONFORMANCE-LAYER3.md`](./CONFORMANCE-LAYER3.md) 1.3.0:
+  - **CIA-001:** one CIA may write through more than one write path; every path must apply the declared enforcement mechanism and carry the same `cia_identifier`. A `cia_identifier` declares the writer and does not prove origin. If the declared mechanism does not itself stop other principals from writing to the Layer 3 store, the `ConformanceDeclaration` and any conformance claim made under it must say so. Adds a failure condition.
+  - **CIA-002:** a verifier establishes the principal from the `cia_identifier` and the CIA the `ConformanceDeclaration` names, never from any other field such as a per-Episode workspace attribute. A workspace qualifier in a `cia_identifier` identifies the workspace the declaration covers.
+  - §8: corrects the Ignis OS reference choices, stated without implementation internals: one CIA for all three node types, written through two write paths (`ignis_layer3_writer@<workspace_id>`); application-layer guards with audit detection; each Episode's Layer 3 chain keyed `layer3:<episode_id>`.
+  - **Implementation-neutral wording.** Normative text states what is required, not which function, class or deployment produces it:
+    - **WF-001, EX-001, SK-001:** each rule now states the content-hash input and its field order. The field lists, their order and the exclusions are unchanged.
+    - **WF-004:** an illegal transition MUST be refused, reported to the caller as a failure, and write nothing, including no audit event. The exception is a repeat close covered by the WF-004 close rules, which resolves a conflict with them. The Verification Protocol checks the observable refusal, not an exception type.
+    - **CIA-003:** the chain key is an implementation choice documented in the `ConformanceDeclaration`; the Ignis OS aside is removed.
+    - **§1 and §9:** the reference adapter guide and the `astp/core` code are described as non-normative; where either differs from this document, this document governs.
+  - **CIA-003:** the `DECLARED → IN_PROGRESS` auto-transition is recorded by the first `EXECUTION_RECORDED`. No separate event is emitted.
+  - **WF-004:** `close_workflow` accepts only the three terminal states. A repeat close changes nothing and emits no second `WORKFLOW_CLOSED`. A repeat close reported as a no-op must be marked as one and must carry the stored `status_updated_at`. Each of these rules adds a failure condition.
+  - **L3-010:** a close after the freeze must write exactly one `WORKFLOW_CLOSED` event.
+  - **L3-010:** a close whose Episode does not exist fails as not found and writes nothing. That is not the frozen-Episode refusal L3-I6 forbids.
+  - **WF-006:** a verifier SHOULD report non-terminal workflows that have no close event as open, with their age. Age MUST NOT affect any verdict.
+
+### Reference package (`astp` 3.0.1 — `PROTOCOL_VERSION` 7.0.1)
+- `astp.PROTOCOL_VERSION` names 7.0.1. No code change: 7.0.1 changes no normative surface the package implements.
 
 ## [7.0.0] — 2026-10-20
 
