@@ -24,8 +24,8 @@ produces non-conforming adapters).
 
 ## Normative documents (open corpus)
 
-- SPEC.md — the canonical protocol specification, 7.0.0 (§1–§22; governance G-1..G-43)
-- PROTOCOL-CONFORMANCE.md — what a Conforming Implementation is: the profiles, the governance rules each carries, and how conformance is claimed (1.1.0, ratified with SPEC 7.0.0)
+- SPEC.md — the canonical protocol specification, 7.0.1 (§1–§22; governance G-1..G-43)
+- PROTOCOL-CONFORMANCE.md — what a Conforming Implementation is: the profiles, the governance rules each carries, and how conformance is claimed (1.1.0, ratified with SPEC 7.0.0; applies to 7.0.0, of which 7.0.1 is errata)
 - CONFORMANCE-REPRODUCIBILITY.md — seal constructions and reproducibility (RP-*), with vectors/5.0.0/seal-constructions.json
 - GLOSSARY.md — every term, reconciled with the SPEC
 - GOVERNANCE.md / VERSIONING.md — how the protocol changes; Episodes of Record
