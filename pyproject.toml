@@ -24,7 +24,7 @@ classifiers = [
 dependencies = [
     # The retrieval engine + shared tool logic. [embeddings] pulls numpy for
     # vector search, which every transport uses.
-    "astp-docs[embeddings]",
+    "astp-docs[embeddings]>=0.2.1",   # 0.2.1 indexes vector families such as L3 and G41
     "python-dotenv>=1.0.0",
 ]
 

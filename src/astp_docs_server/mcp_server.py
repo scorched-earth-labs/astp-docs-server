@@ -91,21 +91,31 @@ def get_hash_preimage(type_name: str, k: int = 5) -> dict:
 
 
 @mcp.tool()
-def get_test_vectors(version: str | None = None) -> dict:
-    """The machine-readable conformance vector file for a protocol version:
-    5.0.0 pins every seal construction (leaf hash, spine root, sets, Episode
-    root, inclusion proofs, canonical JSON, audit records, side-channel and link
-    hashes, witness and anchor commitments); 6.0.0 pins the context-commitment
-    constructions (context entries, salted content, context manifest, Episode
-    root v3, erasure tombstones). Reproduce these from the SPEC text before
-    trusting an implementation.
+def get_test_vectors(version: str | None = None, name: str | None = None) -> dict:
+    """The machine-readable conformance vectors for a protocol version, with
+    every expected digest. Reproduce these from the SPEC text before trusting
+    an implementation.
+
+    Where a version has one file, it is returned. Where it has several, the
+    files are listed with their contents, and you ask again with a name.
+
+    - 5.0.0: every seal construction (leaf hash, spine root, sets, Episode root,
+      inclusion proofs, canonical JSON, audit records, side-channel and link
+      hashes, witness and anchor commitments).
+    - 6.0.0: the context-commitment constructions (context entries, salted
+      content, context manifest, Episode root v3, erasure tombstones).
+    - 8.0.0, where the corpus has it: "author-seal-codicil" (author and reasoner
+      commitments, seal version 4, codicil chain, erasure), "signatures"
+      (post-quantum signatures, human gates, renewal) and "layer3" (Layer 3
+      schema 4.0.0).
 
     Args:
-        version: Protocol version, e.g. "5.0.0" or "6.0.0" (default: the newest available).
+        version: Protocol version, e.g. "6.0.0" (default: the newest available).
+        name: Which file, for a version that has several, e.g. "layer3".
     """
     from astp_docs_server.open_corpus import load_test_vectors
 
-    return load_test_vectors(version, os.environ.get("ASTP_PROTOCOL_DIR"))
+    return load_test_vectors(version, os.environ.get("ASTP_PROTOCOL_DIR"), name)
 
 
 @mcp.tool()
