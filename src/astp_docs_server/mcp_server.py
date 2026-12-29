@@ -104,7 +104,7 @@ def get_test_vectors(version: str | None = None, name: str | None = None) -> dic
       hashes, witness and anchor commitments).
     - 6.0.0: the context-commitment constructions (context entries, salted
       content, context manifest, Episode root v3, erasure tombstones).
-    - 8.0.0, where the corpus has it: "author-seal-codicil" (author and reasoner
+    - 8.0.0: "author-seal-codicil" (author and reasoner
       commitments, seal version 4, codicil chain, erasure), "signatures"
       (post-quantum signatures, human gates, renewal) and "layer3" (Layer 3
       schema 4.0.0).

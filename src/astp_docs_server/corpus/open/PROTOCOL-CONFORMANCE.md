@@ -1,10 +1,10 @@
 # ASTP — Protocol Conformance
 
-**Version:** 1.1.0
-**Status:** Stable — 1.1.0 ratified in Episode of Record `a2aa7ef2-8775-4ad7-964e-9678f712796b` ([`docs/RATIFICATION-7.0.0.md`](./docs/RATIFICATION-7.0.0.md)), together with `SPEC.md` 7.0.0. 1.0.1 (Episode of Record `46490010-e8a7-4d79-8092-a1a82de3c93f`) remains the conformance definition for `SPEC.md` 6.0.2 (§7, §7.1)
+**Version:** 1.2.0
+**Status:** Stable — 1.2.0 ratified in Episode of Record `26626abd-8932-4a29-b60b-281bcb99be57` ([`docs/RATIFICATION-8.0.0.md`](./docs/RATIFICATION-8.0.0.md)), together with `SPEC.md` 8.0.0. 1.1.0 (Episode of Record `a2aa7ef2-8775-4ad7-964e-9678f712796b`, [`docs/RATIFICATION-7.0.0.md`](./docs/RATIFICATION-7.0.0.md)) remains the conformance definition for `SPEC.md` 7.0.0, and 1.0.1 (Episode of Record `46490010-e8a7-4d79-8092-a1a82de3c93f`) for `SPEC.md` 6.0.2 (§7, §7.1)
 **Authors:** Scorched Earth Labs
-**Date:** 2026-10-20
-**Applies To:** [`SPEC.md`](./SPEC.md) 7.0.0
+**Date:** 2026-12-29
+**Applies To:** [`SPEC.md`](./SPEC.md) 8.0.0
 **Companions:** the per-surface conformance vector documents listed in §4.
 
 ---
@@ -106,39 +106,49 @@ The integrity substrate. No ASTP claim is meaningful without it.
 | Episode and Segment model, lifecycle | §4.4–§4.5 |
 | Canonical field encoding and canonical JSON | §5.1.1–§5.1.2 |
 | Domain separation; the prefix registry | §5.1.3, §5.3 |
-| Position-binding leaf hash | §5.2 |
+| Author and reasoner: author commitments, people named by identifier, descriptors, evidence, statements | §4.10 |
+| Codicil chain | §4.11 |
+| Position-binding leaf hash; Segments written before 8.0.0 | §5.2, §5.2.3 |
 | Merkle tree construction | §5.4–§5.5 |
 | Spine leaf set | §5.6 |
 | Episode root and its manifests | §5.7, §5.7.1 |
-| Algorithm and ordering version identifiers | §5.8 |
+| Algorithm and ordering version identifiers; which version an Episode seals under | §5.8, §5.8.2 |
 | Delta records | §7 |
 | Tamper-evident audit chain | §8 |
 | Five-test gate; inclusion proof; reproducibility obligation | §9.1–§9.3 |
 | Retrieval side-effect contract | §11 |
-| Write Intent Log; ledgered operations | §12 |
+| Write intent ledger: entries, recovery, the provisional window, gaps | §12 |
 | Adapter requirements | §15 |
 | Dual-index invariant; namespace firewall | §3.2–§3.3 |
 
 Governance: **G-1 – G-10, G-37 – G-40.**
 
+Declaring a reasoner is OPTIONAL where §4.10 leaves it so, and a Segment with
+none reads as "not declared", which is distinct from erased. Committing the
+author of every Segment written under 8.0.0 is not optional.
+
 ### 3.2 Context Commitment — REQUIRED
 
-What the Episode's agents were given, and lawful erasure of it. This is the
-6.0.0 surface, and its two halves are safe only together: a commitment to
+What the Episode's agents were given, and lawful erasure of that and of every
+other erasable part of the record. Context commitment is the 6.0.0 surface;
+8.0.0 widens erasure to authors, Segment content, reasoner components and gate
+text. The two halves are safe only together: a commitment to
 context without the non-reversible construction is a permanent, guessable
 commitment to personal data.
 
 | Surface | `SPEC.md` |
 |---|---|
 | ContextEntryNode | §4.8 |
-| Erasure — content plane, tombstone, codicil | §4.9 |
+| Erasure — the operation, its witness, its limits | §4.9 |
 | Episode root version 3; context manifest | §5.7, §5.7.3 |
-| `spine_algorithm_version` 3 | §5.8 |
+| `spine_algorithm_version` 4 | §5.8 |
 
 Governance: **G-41, G-42, G-43.**
 
-An implementation that seals only under `spine_algorithm_version` 0, 1 or 2 is
-not conforming to this version of the Specification. Those constructions are
+An implementation that conforms to this version of the Specification seals under
+`spine_algorithm_version` 4. It seals an Episode under version 3 or 1 only where
+the table of §5.8.2 requires it, decides so at the Episode's first write, and
+stores the reason with the seal, where a verifier can recheck it. The earlier constructions are
 retained and seals made under them remain verifiable — that is a property of the
 retained constructions, not a conformance claim about the implementation that
 made them.
@@ -146,12 +156,27 @@ made them.
 ### 3.3 Trust Infrastructure — OPTIONAL
 
 Key hierarchy, transparency-log anchoring, witness signatures, cross-node chain
-proofs. `SPEC.md` §16. Governance: **G-11 – G-16.**
+proofs, and renewal of signatures. `SPEC.md` §16. Governance: **G-11 – G-16.**
+
+An implementation that claims this profile:
+
+- verifies `ed25519` and `ml-dsa-65`, and reports a registered scheme it does not
+  implement as "not checked" (§16.6);
+- counts only post-quantum witnesses toward the threshold of a node sealed under
+  8.0.0, whatever its seal version, never counts a signature it did not check, and stores
+  the one exception G-11 allows; and
+- anchors every codicil chain head, retries until the anchor succeeds, and states
+  the longest time that may take (§4.11.4).
+
+An implementation that does not claim it may still be asked to anchor by a
+relying party. Without an anchor, the removal of the newest codicils cannot be
+detected from the chain alone, and its claim says so (§8).
 
 ### 3.4 Human-in-the-Loop — OPTIONAL
 
-HITLEventNode and its two-phase lifecycle. `SPEC.md` §4.6. Governance:
-**G-17, G-18.**
+HITLEventNode, its two-phase lifecycle, and the erasure of its text. `SPEC.md`
+§4.6. Governance: **G-17, G-18.** An implementation that signs a phase of a gate
+raised under 8.0.0 signs it with at least one post-quantum scheme.
 
 ### 3.5 Branch / Fork / Merge — OPTIONAL
 
@@ -170,6 +195,12 @@ no Layer 3 is a valid implementation at Layers 1 and 2, and Layer 3's byte form
 is not governed by §5.1. Hash isolation is not governance isolation: an
 implementation that supports Layer 3 refuses a Layer 3 creation write against a
 frozen Episode.
+
+An implementation that supports Layer 3 writes new nodes at `schema_version`
+`4.0.0`, with erasable content, stated times and failure fields (§21 §14, §18,
+§19). Recording the shape of the work (§21 §15 – §17) is OPTIONAL and is declared
+on each workflow: `shape_capture` `NOT_RECORDED` conforms, a workflow without the
+field reads as `NOT_RECORDED`, and a false `RECORDED` does not conform.
 
 ### 3.8 Optional to support, required to commit
 
@@ -214,11 +245,24 @@ exhibit, by requirement class (REQUIRED / RECOMMENDED).
 | Surface | Document | Pinned digests |
 |---|---|---|
 | Seal constructions, spine, Episode root, reproducibility | [`CONFORMANCE-REPRODUCIBILITY.md`](./CONFORMANCE-REPRODUCIBILITY.md) | [`vectors/5.0.0/seal-constructions.json`](./vectors/5.0.0/seal-constructions.json) |
-| Context commitment, erasure, root version 3 | [`CONFORMANCE-CONTEXT.md`](./CONFORMANCE-CONTEXT.md) | [`vectors/6.0.0/context-commitment.json`](./vectors/6.0.0/context-commitment.json) |
-| Trust infrastructure (§16) | [`CONFORMANCE-TRUST.md`](./CONFORMANCE-TRUST.md) | [`vectors/5.0.0/seal-constructions.json`](./vectors/5.0.0/seal-constructions.json) |
+| Author and reasoner, seal version 4, codicil chain, erasure | [`CONFORMANCE-AUTHOR.md`](./CONFORMANCE-AUTHOR.md) | [`vectors/8.0.0/author-seal-codicil.json`](./vectors/8.0.0/author-seal-codicil.json) |
+| Context commitment | [`CONFORMANCE-CONTEXT.md`](./CONFORMANCE-CONTEXT.md) | [`vectors/6.0.0/context-commitment.json`](./vectors/6.0.0/context-commitment.json) |
+| Write intent ledger | [`CONFORMANCE-LEDGER.md`](./CONFORMANCE-LEDGER.md) | — behavioural; an entry has no hash |
+| Trust infrastructure (§16); human gates (§4.6) | [`CONFORMANCE-TRUST.md`](./CONFORMANCE-TRUST.md) | [`vectors/5.0.0/seal-constructions.json`](./vectors/5.0.0/seal-constructions.json), [`vectors/8.0.0/signatures.json`](./vectors/8.0.0/signatures.json) |
 | Branch / fork / merge / aside / soliloquy (§19) | [`CONFORMANCE-BFM.md`](./CONFORMANCE-BFM.md) | [`vectors/5.0.0/seal-constructions.json`](./vectors/5.0.0/seal-constructions.json) |
 | Cross-episode linking and grouping (§20) | [`CONFORMANCE-CROSS-EPISODE-LINKING.md`](./CONFORMANCE-CROSS-EPISODE-LINKING.md) | — byte layouts, not golden values |
-| Layer 3 (§21) | [`CONFORMANCE-LAYER3.md`](./CONFORMANCE-LAYER3.md) | — byte form is the implementation's (§21 §8) |
+| Layer 3 (§21) | [`CONFORMANCE-LAYER3.md`](./CONFORMANCE-LAYER3.md) | [`vectors/8.0.0/layer3.json`](./vectors/8.0.0/layer3.json) for content commitments and the method key; the byte form of a node is the implementation's (§21 §8, §20) |
+
+**Rules without fixed inputs.** Some 8.0.0 vectors state a rule and an expected
+reading, and give no input file: AR-005, SV-005, ER-006 to ER-008, WL-001 to
+WL-010, SS-003 to SS-005, HG-002, HG-004, RN-002, LC-002, LC-004, SH-003 to SH-005,
+SH-007, SH-008, TM-001 and TM-003 to TM-005. The reference suite tests them with
+inputs of its own. A claim about them rests on the implementer's own tests, and
+says so. Inputs for them change no hash and can be added in a later version of
+the conformance documents.
+
+**Human-in-the-Loop alone.** An implementation that claims §3.4 and not §3.3 is
+bound by HG-001 to HG-004 and SS-001.
 
 `SPEC.md` §17 additionally states the five-test gate (§17.1), the Phase 3
 prescriptive vectors K1–K3 / W1–W9 / T1–T3 / C1–C4 (§17.2), and the
@@ -246,10 +290,15 @@ profile. Rules are normative where defined in `SPEC.md`; this table is an index.
 | G-42 | Non-reversible commitment for low-entropy personal data | §6 | Context Commitment |
 | G-43 | Erasure is content-plane | §6 | Context Commitment |
 
+Some obligations rest on a determination the implementation makes, so the record
+alone cannot show that they were met. §5.1 and §5.2 say what is disclosed instead.
+
 ### 5.1 G-42 and classification
 
 G-42 requires the `CONTEXT_CONTENT_SALTED:v1:` construction where a context
-entry's content is personal data and low-entropy. Both are determinations the
+entry's content is personal data and low-entropy, and the salted form of a
+reasoner component, of execution evidence and of Layer 3 content on the same
+test. Both are determinations the
 implementation makes about its own data. A verifier reading the record can
 confirm which construction was used; it cannot confirm that the classification
 behind that choice was sound, because the classification is not in the record.
@@ -272,7 +321,20 @@ any content against its `content_hash`.
 
 Committing the declaration to the record, rather than stating it in
 documentation, would make this verifiable rather than merely disclosed. It
-requires a new construction and is a candidate for the next MAJOR (§11).
+requires a new construction. 8.0.0 does not add one (§11).
+
+### 5.2 People, reasoners and captured shape
+
+- **People are named by opaque identifiers** (`SPEC.md` §4.10.3). A verifier
+  cannot tell an opaque identifier from a name. The claim states how identifiers
+  are assigned and where the link from identifier to person is kept.
+- **A reasoner descriptor is a declaration.** The record proves that it was made,
+  when, and that it has not changed. It does not prove which model ran, unless
+  the descriptor carries evidence a reader can check.
+- **`shape_capture` `RECORDED`** says that the writer records every fork, outcome
+  and merge. An attempt that nobody declared or wrote leaves no trace, and no
+  verifier can find it.
+
 
 ---
 
@@ -359,9 +421,17 @@ python3 -c "import hashlib,sys; print(hashlib.sha3_256(open(sys.argv[1],'rb').re
 
 | Protocol version | SHA3-256 digest of `SPEC.md` | Episode of Record |
 |---|---|---|
+| 8.0.0 | `a6189aefc27e1800be808ca11f302920f6c73c088abde8c5194dd6835cc396af` | `26626abd-8932-4a29-b60b-281bcb99be57` ([`docs/RATIFICATION-8.0.0.md`](./docs/RATIFICATION-8.0.0.md)) |
 | 7.0.0 | `51d1584879142baaee123e732a76310d7f8ccb96f3790001755a79c7a23cb6ab` | `a2aa7ef2-8775-4ad7-964e-9678f712796b` ([`docs/RATIFICATION-7.0.0.md`](./docs/RATIFICATION-7.0.0.md)) |
 | 6.0.2 | `fc0a205ad4b7a0a04e1b5f2583ebc02184d3e33885915aef62bed1ec1d38e0cb` | `46490010-e8a7-4d79-8092-a1a82de3c93f` ([`docs/RATIFICATION-SPEC-6.0.2.md`](./docs/RATIFICATION-SPEC-6.0.2.md)); the 6.0.0 amendment: `80e5a2dd-3d9f-45d0-abfb-6489c8caf1b8` ([`docs/RATIFICATION-6.0.0.md`](./docs/RATIFICATION-6.0.0.md)) |
 | 5.0.0 | see [`docs/RATIFICATION-5.0.0.md`](./docs/RATIFICATION-5.0.0.md) | `ce3f569c-9cdc-4a3d-913a-b9d8573d9a28` |
+
+> **The 8.0.0 digest is a ratified digest.** Episode of Record
+> `26626abd-8932-4a29-b60b-281bcb99be57` ratified `SPEC.md` 8.0.0 as a whole document by the
+> digest above, together with this document at 1.2.0 and `PATENTS.md` 1.2.0, and
+> none of the three was edited after the seal: for 8.0.0 the ratified digest,
+> the digest of the published file and the digest `PATENTS.md` §4.1 pledges
+> against are the same.
 
 > **The 7.0.0 digest is a ratified digest.** Episode of Record
 > `a2aa7ef2-8775-4ad7-964e-9678f712796b` ratified `SPEC.md` 7.0.0 as a whole document by the
@@ -391,8 +461,23 @@ can read:
   conforms (§7);
 - the `spine_algorithm_version`, `ordering_version` and `hash_version` it
   **writes** under, and those it can **read and verify**;
+- the **date from which it writes under 8.0.0**, and every Episode it has sealed
+  since then under a version other than 4, by reason (§5.8.2), or where a reader
+  finds that report;
 - its **G-42 classification policy**, stated as §5.1 requires;
-- any REQUIRED vector it does not pass, and why;
+- **how it assigns identifiers to people** (§5.2);
+- its **provisional window**, the interval between its recovery scans, its store
+  request timeout, which bounds when the store can still apply a write, and the
+  clock difference it allows for (`SPEC.md` §12.7, §12.8);
+- the longest timeout a **human gate** can have, since a request to erase the text
+  of an open gate waits that long;
+- the **signature schemes** it signs with and those it can verify, if it signs or
+  verifies;
+- whether it **anchors codicil chain heads** and within what time, and if not, that the removal of the
+  newest codicils would go unnoticed;
+- for Layer 3, whether its workflows declare `shape_capture` `RECORDED`;
+- any REQUIRED vector it does not pass, and why, and any it could not test because
+  the vector states a rule without fixed inputs (§4);
 - for behavioral-tier choices, the audit records it writes in lieu of a mandated
   algorithm (`SPEC.md` §20 §12.2).
 
@@ -447,9 +532,19 @@ itself it does not establish that:
   invisible one, but no cryptographic construction can prove that an
   implementation recorded an input it never recorded. The same holds for G-42:
   the record shows which construction each entry used, not that the
-  classification behind it was sound. G-42 is the one governance rule whose
+  classification behind it was sound. G-42 is a rule whose
   trigger a verifier cannot check independently, and the claim discloses the
   policy instead (§5.1);
+- a person is named only by an opaque identifier: a verifier cannot tell one from a
+  name (§5.2);
+- a branch was declared before its work was issued, or that no step was held back:
+  the record shows only the order in which the writer recorded them;
+- a write intent ledger is complete or true beyond the store that holds it: no
+  entry is hashed, and a gap recorded late excuses what is missing from it;
+- the declared model is the one that ran, or that a declared reason is the real
+  one (§5.2);
+- a person can no longer be identified after an erasure. The record reports what
+  was destroyed and which places it could not reach (`SPEC.md` §4.9.6);
 - the thresholds, controls or escalation paths chosen were appropriate.
 
 Each of those requires governance, validation, and human judgment beyond the
@@ -468,9 +563,10 @@ Deferred, tracked, not blocking:
 
 1. **§5.1 — commit the G-42 classification declaration to the record**, so the
    policy in force when an entry was written is verifiable rather than disclosed.
-   It needs a new construction. MAJOR.
+   It needs a new construction. MAJOR. Not part of 8.0.0.
 2. **§8 — generalize `ConformanceDeclaration`** so a conformance claim is a
    verifiable protocol artifact rather than a documentation paragraph. MAJOR.
+   Not part of 8.0.0.
    Items 1 and 2 both make a claim into a record, and would naturally land in
    the same MAJOR.
 3. **§6 — the adapter-parameterized harness.** The highest-priority conformance

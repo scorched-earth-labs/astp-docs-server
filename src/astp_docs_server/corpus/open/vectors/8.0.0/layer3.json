@@ -1,0 +1,868 @@
+{
+ "status": "Ratified with SPEC 8.0.0 (Episode of Record 26626abd-8932-4a29-b60b-281bcb99be57). Every value is fixed: a construction never changes in place, so a different value is a new versioned construction.",
+ "commitments": [
+  {
+   "node_type": "ExecutionNode",
+   "field": "input_state",
+   "content": {
+    "query": "é",
+    "limit": 5
+   },
+   "salt_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+   "committed": {
+    "hash": "625c4e29a8df3a7383a4b320fd40267cb21228b1eee265ca2613da9c605bbec2",
+    "salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+    "ref": "content/0"
+   }
+  },
+  {
+   "node_type": "ExecutionNode",
+   "field": "error_detail",
+   "content": "host did not answer",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "8692c7e683628f37d1401da069712f7a118342f76c075e5953f9ef000ef80bec",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/1"
+   }
+  },
+  {
+   "node_type": "ExecutionNode",
+   "field": "conditions[0].value",
+   "content": "archive",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "28a7665b85ef2b83ffaf7335cfe71b44fb767a9f7aa0f4916e67afb196ab392f",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/2"
+   }
+  },
+  {
+   "node_type": "WorkflowDeclaration",
+   "field": "input_context",
+   "content": {
+    "for": "person-1"
+   },
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "0797c0eecb86edab4b175ecc7409fbc9aaa83430789742ffec49d4dc241bfa66",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/3"
+   }
+  },
+  {
+   "node_type": "ExecutionGoal",
+   "field": "statement",
+   "content": "find the 2019 figure",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "a4da9a32d22367ffeeb8522f8f2d49c260f4ec1559b937e18319dcc5ef53f61b",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/4"
+   }
+  },
+  {
+   "node_type": "ExecutionBranch",
+   "field": "method",
+   "content": "search the archive",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "5193a7e2c0388d243f81a7b4afe3b37543fef91f68f4d75f5db03ef9e06c2f26",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/5"
+   }
+  },
+  {
+   "node_type": "ExecutionBranch",
+   "field": "method",
+   "content": "ask the registry",
+   "salt_hex": null,
+   "committed": {
+    "hash": "946a3b0d499683329e7531bc9d834f28ee5c396c0ef196fa7aa4f0387a672d3e",
+    "salt_id": null,
+    "ref": "content/6"
+   }
+  },
+  {
+   "node_type": "ExecutionNode",
+   "field": "input_state",
+   "content": {
+    "query": "é",
+    "limit": 5
+   },
+   "salt_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+   "committed": {
+    "hash": "625c4e29a8df3a7383a4b320fd40267cb21228b1eee265ca2613da9c605bbec2",
+    "salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+    "ref": "content/7"
+   }
+  },
+  {
+   "node_type": "ExecutionNode",
+   "field": "output_state",
+   "content": {
+    "figure": 41.5
+   },
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "6d299390d946b6b0c889215656b701cc720808e2ce0092f822a8d31e019a51a0",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/8"
+   }
+  },
+  {
+   "node_type": "SkillInvocation",
+   "field": "input_parameters",
+   "content": {
+    "query": "é",
+    "limit": 5
+   },
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "172a8f6c7fb7a8808c3c20fb26e587577ae1326d95e17e151df77955d6e90041",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/9"
+   }
+  },
+  {
+   "node_type": "BranchOutcome",
+   "field": "reason_text",
+   "content": "the archive answered",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "ce9cdcd9d253581aaa76582056e8787a259eb71187f722362de6814041cfeef9",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/10"
+   }
+  },
+  {
+   "node_type": "ExecutionGoal",
+   "field": "statement",
+   "content": "read the scan",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "ef46c0434291dac45773d6fa01a05997eb0edf3b9c2c865a39e03eb3934a3a47",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/11"
+   }
+  },
+  {
+   "node_type": "ExecutionMerge",
+   "field": "conflicts[0].subject",
+   "content": "the figure",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "aa19e12bf365275b53b1dc0d890f395b9dc4a40f58ab875460cf2f63e2dac122",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/12"
+   }
+  },
+  {
+   "node_type": "ExecutionMerge",
+   "field": "conflicts[0].values[0]",
+   "content": "41.5",
+   "salt_hex": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+   "committed": {
+    "hash": "631f5e269fce1d1aa5eab51c47086db4def1496012368bb5559f4885eec821f9",
+    "salt_id": "779159a9bd055dffa14597e6502db4fc268d5dd302a833eaf7c24ac43c40a912",
+    "ref": "content/13"
+   }
+  },
+  {
+   "node_type": "ExecutionMerge",
+   "field": "conflicts[0].values[1]",
+   "content": "47.5",
+   "salt_hex": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+   "committed": {
+    "hash": "ce5d6bb75f42fdbcef06c352941ea2c79cbedbee5e0116fe419efc92e07fa99a",
+    "salt_id": "3bfb9cf9832db5afebaacda8d93918dcd97939ae4aef9b83ae954886d206bc9a",
+    "ref": "content/14"
+   }
+  },
+  {
+   "node_type": "ExecutionNode",
+   "field": "output_state",
+   "content": "41.5",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "committed": {
+    "hash": "27c250217717679e09419f50f73afed8a95f4493a8bfbded22a250297c3df951",
+    "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+    "ref": "content/15"
+   }
+  },
+  {
+   "node_type": "WorkflowDeclaration",
+   "field": "input_context",
+   "content": {},
+   "salt_hex": "2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a",
+   "committed": {
+    "hash": "4385109c5378a477bcc427f72215633c6a8aae51737c08947e9ef6c4c1c858d4",
+    "salt_id": "52f1d870d351933f6c706b645fd9a7880a0e3417c8676a0751d9e80ac19849e9",
+    "ref": "content/16"
+   }
+  }
+ ],
+ "method_key": {
+  "method": "search the archive",
+  "salt_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+  "key": {
+   "hash": "766aae929c2533b65cc8466ae65de8882eb5f538efdcd0005aea89eab02dd69a",
+   "salt_id": "97ad09f02d108583f78dfff3905948f6ad84d8e575cff92838d4f7c6021cb543"
+  }
+ },
+ "field_lists": {
+  "WorkflowDeclaration": [
+   "node_id",
+   "node_type",
+   "schema_version",
+   "episode_id",
+   "intention_id",
+   "mandate_id",
+   "workflow_name",
+   "workflow_version",
+   "declared_by",
+   "declared_at",
+   "input_context",
+   "expected_outputs",
+   "timeout_ms",
+   "serves_branch",
+   "shape_capture"
+  ],
+  "ExecutionNode": [
+   "node_id",
+   "node_type",
+   "schema_version",
+   "workflow_id",
+   "episode_id",
+   "sequence_index",
+   "step_name",
+   "agent_id",
+   "executed_at",
+   "duration_ms",
+   "issued_at",
+   "started_at",
+   "finished_at",
+   "input_state",
+   "output_state",
+   "status",
+   "error_detail",
+   "error_type",
+   "branch_id",
+   "batch_id",
+   "issue_index",
+   "retry_of",
+   "late_result_of",
+   "depends_on",
+   "depends_on_complete",
+   "descriptor_hash",
+   "evidence_hash",
+   "failure_reason",
+   "failure_scope",
+   "conditions"
+  ],
+  "SkillInvocation": [
+   "node_id",
+   "node_type",
+   "schema_version",
+   "execution_node_id",
+   "workflow_id",
+   "episode_id",
+   "skill_id",
+   "skill_source",
+   "skill_version",
+   "invoked_by",
+   "invoked_at",
+   "duration_ms",
+   "input_parameters",
+   "output_result",
+   "status",
+   "error_detail",
+   "error_type",
+   "failure_reason",
+   "failure_scope",
+   "conditions"
+  ],
+  "ExecutionGoal": [
+   "node_id",
+   "node_type",
+   "schema_version",
+   "workflow_id",
+   "episode_id",
+   "declared_by",
+   "declared_at",
+   "statement",
+   "required",
+   "constraints",
+   "parent_branch_id"
+  ],
+  "ExecutionBranch": [
+   "node_id",
+   "node_type",
+   "schema_version",
+   "workflow_id",
+   "episode_id",
+   "declared_by",
+   "declared_at",
+   "goal_id",
+   "fork_id",
+   "branch_index",
+   "origin",
+   "method",
+   "method_key",
+   "delivers",
+   "condition",
+   "condition_branch",
+   "trigger",
+   "covers_steps",
+   "covers_workflows"
+  ],
+  "ExecutionFork": [
+   "node_id",
+   "node_type",
+   "schema_version",
+   "workflow_id",
+   "episode_id",
+   "declared_by",
+   "declared_at",
+   "fork_kind",
+   "sufficiency",
+   "forked_from",
+   "initial_branches",
+   "reason_code",
+   "reason_text"
+  ],
+  "BranchOutcome": [
+   "node_id",
+   "node_type",
+   "schema_version",
+   "workflow_id",
+   "episode_id",
+   "declared_by",
+   "declared_at",
+   "branch_id",
+   "state",
+   "decided_by_kind",
+   "hitl_event_id",
+   "trigger",
+   "reason_code",
+   "reason_text",
+   "evidence"
+  ],
+  "ExecutionMerge": [
+   "node_id",
+   "node_type",
+   "schema_version",
+   "workflow_id",
+   "episode_id",
+   "declared_by",
+   "declared_at",
+   "goal_id",
+   "resolves",
+   "branches",
+   "resolution",
+   "conflicts",
+   "trigger",
+   "reason_code",
+   "reason_text"
+  ]
+ },
+ "nodes": [
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000002",
+    "node_type": "WorkflowDeclaration",
+    "schema_version": "4.0.0",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "intention_id": null,
+    "mandate_id": null,
+    "workflow_name": "lookup",
+    "workflow_version": "1.0.0",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "input_context": {
+     "hash": "0797c0eecb86edab4b175ecc7409fbc9aaa83430789742ffec49d4dc241bfa66",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/3"
+    },
+    "expected_outputs": null,
+    "timeout_ms": null,
+    "serves_branch": null,
+    "shape_capture": "RECORDED",
+    "status": "DECLARED",
+    "status_updated_at": null,
+    "error_detail": null
+   },
+   "content_hash": "e397d48a2a09edc14bc879c2b35d0e14697f627cba46c8086f026670cde4f25a"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000003",
+    "node_type": "ExecutionGoal",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "statement": {
+     "hash": "a4da9a32d22367ffeeb8522f8f2d49c260f4ec1559b937e18319dcc5ef53f61b",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/4"
+    },
+    "required": true,
+    "constraints": null,
+    "parent_branch_id": null
+   },
+   "content_hash": "47336b3158fa8e4f2fa8a28d199823f832b8e760aab75df47bb9390ef019a4bc"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000005",
+    "node_type": "ExecutionBranch",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "goal_id": "00000000-0000-4000-8000-000000000003",
+    "fork_id": "00000000-0000-4000-8000-000000000004",
+    "branch_index": 0,
+    "origin": "INITIAL",
+    "method": {
+     "hash": "5193a7e2c0388d243f81a7b4afe3b37543fef91f68f4d75f5db03ef9e06c2f26",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/5"
+    },
+    "method_key": {
+     "hash": "766aae929c2533b65cc8466ae65de8882eb5f538efdcd0005aea89eab02dd69a",
+     "salt_id": "97ad09f02d108583f78dfff3905948f6ad84d8e575cff92838d4f7c6021cb543"
+    },
+    "delivers": true,
+    "condition": "ALWAYS",
+    "condition_branch": null,
+    "trigger": null,
+    "covers_steps": [],
+    "covers_workflows": []
+   },
+   "content_hash": "1d3ae4aecd95504eff52512b7372710173191229ecfba52e2c95a8a0a194cdd3"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000006",
+    "node_type": "ExecutionBranch",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "goal_id": "00000000-0000-4000-8000-000000000003",
+    "fork_id": "00000000-0000-4000-8000-000000000004",
+    "branch_index": 1,
+    "origin": "INITIAL",
+    "method": {
+     "hash": "946a3b0d499683329e7531bc9d834f28ee5c396c0ef196fa7aa4f0387a672d3e",
+     "salt_id": null,
+     "ref": "content/6"
+    },
+    "method_key": {
+     "hash": "472961108ed239b7f04560cfd25d355055074f5ca799cbd675c889bbbdf547a0",
+     "salt_id": "97ad09f02d108583f78dfff3905948f6ad84d8e575cff92838d4f7c6021cb543"
+    },
+    "delivers": true,
+    "condition": "ON_FAILURE_OF",
+    "condition_branch": "00000000-0000-4000-8000-000000000005",
+    "trigger": null,
+    "covers_steps": [],
+    "covers_workflows": []
+   },
+   "content_hash": "07c1ae610addadad9c6ab50532a181028b0d3b147660a78c87c021b33b802d85"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000004",
+    "node_type": "ExecutionFork",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "fork_kind": "ALTERNATIVES",
+    "sufficiency": "ANY_OF",
+    "forked_from": [],
+    "initial_branches": [
+     "00000000-0000-4000-8000-000000000005",
+     "00000000-0000-4000-8000-000000000006"
+    ],
+    "reason_code": "hedge",
+    "reason_text": null
+   },
+   "content_hash": "3f8445ecaa412ded0b349b87b1c210ce60bdf241d861601782060f81504e85be"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000007",
+    "node_type": "ExecutionNode",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "sequence_index": 0,
+    "step_name": "search",
+    "agent_id": "agent-α",
+    "executed_at": "2027-01-01T09:00:09.123000+00:00",
+    "duration_ms": 8000,
+    "issued_at": "2027-01-01T09:00:00.123000+00:00",
+    "started_at": "2027-01-01T09:00:01.123000+00:00",
+    "finished_at": "2027-01-01T09:00:08.123000+00:00",
+    "input_state": {
+     "hash": "625c4e29a8df3a7383a4b320fd40267cb21228b1eee265ca2613da9c605bbec2",
+     "salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+     "ref": "content/0"
+    },
+    "output_state": null,
+    "status": "FAILED",
+    "error_detail": {
+     "hash": "8692c7e683628f37d1401da069712f7a118342f76c075e5953f9ef000ef80bec",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/1"
+    },
+    "error_type": "DEPENDENCY_FAILURE",
+    "branch_id": "00000000-0000-4000-8000-000000000005",
+    "batch_id": "00000000-0000-4000-8000-000000000014",
+    "issue_index": 0,
+    "retry_of": null,
+    "late_result_of": null,
+    "depends_on": null,
+    "depends_on_complete": null,
+    "descriptor_hash": null,
+    "evidence_hash": null,
+    "failure_reason": "CAPTURED",
+    "failure_scope": "ENVIRONMENT",
+    "conditions": [
+     {
+      "name": "host_unreachable",
+      "value": {
+       "hash": "28a7665b85ef2b83ffaf7335cfe71b44fb767a9f7aa0f4916e67afb196ab392f",
+       "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+       "ref": "content/2"
+      },
+      "observed_at": "2027-01-01T09:00:00.123000+00:00"
+     }
+    ]
+   },
+   "content_hash": "8fa900ec9ecac5dd80506bdc4c2322b644f0dd66ee6e408aa8a57d064eae50dd"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000008",
+    "node_type": "ExecutionNode",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "sequence_index": 1,
+    "step_name": "search",
+    "agent_id": "agent-α",
+    "executed_at": "2027-01-01T09:00:12.123000+00:00",
+    "duration_ms": 1500,
+    "issued_at": "2027-01-01T09:00:10.123000+00:00",
+    "started_at": null,
+    "finished_at": null,
+    "input_state": {
+     "hash": "625c4e29a8df3a7383a4b320fd40267cb21228b1eee265ca2613da9c605bbec2",
+     "salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+     "ref": "content/7"
+    },
+    "output_state": {
+     "hash": "6d299390d946b6b0c889215656b701cc720808e2ce0092f822a8d31e019a51a0",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/8"
+    },
+    "status": "COMPLETED",
+    "error_detail": null,
+    "error_type": null,
+    "branch_id": "00000000-0000-4000-8000-000000000005",
+    "batch_id": null,
+    "issue_index": null,
+    "retry_of": "00000000-0000-4000-8000-000000000007",
+    "late_result_of": null,
+    "depends_on": [
+     {
+      "node_id": "00000000-0000-4000-8000-000000000007",
+      "kind": "CONTROL"
+     }
+    ],
+    "depends_on_complete": true,
+    "descriptor_hash": "abababababababababababababababababababababababababababababababab",
+    "evidence_hash": null,
+    "failure_reason": null,
+    "failure_scope": null,
+    "conditions": null
+   },
+   "content_hash": "67cbe35815017f0ec7985ae56429662551346aa513dd658de28299f2b56030f9"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000009",
+    "node_type": "SkillInvocation",
+    "schema_version": "4.0.0",
+    "execution_node_id": "00000000-0000-4000-8000-000000000008",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "skill_id": "archive-search",
+    "skill_source": "local",
+    "skill_version": null,
+    "invoked_by": "agent-α",
+    "invoked_at": null,
+    "duration_ms": null,
+    "input_parameters": {
+     "hash": "172a8f6c7fb7a8808c3c20fb26e587577ae1326d95e17e151df77955d6e90041",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/9"
+    },
+    "output_result": null,
+    "status": "COMPLETED",
+    "error_detail": null,
+    "error_type": null,
+    "failure_reason": null,
+    "failure_scope": null,
+    "conditions": null,
+    "registry_id": null
+   },
+   "content_hash": "a872a02316e219ce3fbb9e51541ae98cb2f149e80e7aa69c557213c3cc165fab"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-00000000000a",
+    "node_type": "BranchOutcome",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "branch_id": "00000000-0000-4000-8000-000000000005",
+    "state": "USED",
+    "decided_by_kind": "AGENT",
+    "hitl_event_id": null,
+    "trigger": null,
+    "reason_code": "result_sufficient",
+    "reason_text": null,
+    "evidence": [
+     "00000000-0000-4000-8000-000000000008"
+    ]
+   },
+   "content_hash": "d025c182409ec9904c411835a1311d7b36520b741748aa5e7512db38ab727165"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-00000000000b",
+    "node_type": "BranchOutcome",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "branch_id": "00000000-0000-4000-8000-000000000006",
+    "state": "NOT_RUN",
+    "decided_by_kind": "AGENT",
+    "hitl_event_id": null,
+    "trigger": {
+     "subject": "00000000-0000-4000-8000-000000000008",
+     "status": "COMPLETED"
+    },
+    "reason_code": "not_required",
+    "reason_text": {
+     "hash": "ce9cdcd9d253581aaa76582056e8787a259eb71187f722362de6814041cfeef9",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/10"
+    },
+    "evidence": []
+   },
+   "content_hash": "3cb49d84cd4580260de925e86163bf3b3995670135d5a077b5033913bf6600e8"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-00000000000c",
+    "node_type": "ExecutionMerge",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "goal_id": "00000000-0000-4000-8000-000000000003",
+    "resolves": null,
+    "branches": [
+     {
+      "branch_id": "00000000-0000-4000-8000-000000000005",
+      "outcome_id": "00000000-0000-4000-8000-00000000000a",
+      "sources": []
+     },
+     {
+      "branch_id": "00000000-0000-4000-8000-000000000006",
+      "outcome_id": "00000000-0000-4000-8000-00000000000b",
+      "sources": []
+     }
+    ],
+    "resolution": "SELECTED",
+    "conflicts": [],
+    "trigger": null,
+    "reason_code": "result_sufficient",
+    "reason_text": null
+   },
+   "content_hash": "f27b07e6ec15a1f0a85813fccb31187ad070571de6f402726cbac1160f9be219"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-00000000000d",
+    "node_type": "ExecutionGoal",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "statement": {
+     "hash": "ef46c0434291dac45773d6fa01a05997eb0edf3b9c2c865a39e03eb3934a3a47",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/11"
+    },
+    "required": true,
+    "constraints": null,
+    "parent_branch_id": "00000000-0000-4000-8000-000000000005"
+   },
+   "content_hash": "8898cb5e0c93e711c69bcd5f2dbe0ec75ede2719d7a149aef6dac240d7e7840c"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000010",
+    "node_type": "ExecutionMerge",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "declared_by": "agent-α",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "goal_id": "00000000-0000-4000-8000-00000000000d",
+    "resolves": null,
+    "branches": [
+     {
+      "branch_id": "00000000-0000-4000-8000-00000000000e",
+      "outcome_id": "00000000-0000-4000-8000-000000000011",
+      "sources": []
+     },
+     {
+      "branch_id": "00000000-0000-4000-8000-00000000000f",
+      "outcome_id": "00000000-0000-4000-8000-000000000012",
+      "sources": [
+       {
+        "episode_id": "00000000-0000-4000-8000-00000000001e",
+        "node_id": "00000000-0000-4000-8000-00000000001f",
+        "content_hash": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+        "audit_head": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+       }
+      ]
+     }
+    ],
+    "resolution": "UNRESOLVED",
+    "conflicts": [
+     {
+      "between": [
+       "00000000-0000-4000-8000-00000000000e",
+       "00000000-0000-4000-8000-00000000000f"
+      ],
+      "subject": {
+       "hash": "aa19e12bf365275b53b1dc0d890f395b9dc4a40f58ab875460cf2f63e2dac122",
+       "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+       "ref": "content/12"
+      },
+      "values": [
+       {
+        "hash": "631f5e269fce1d1aa5eab51c47086db4def1496012368bb5559f4885eec821f9",
+        "salt_id": "779159a9bd055dffa14597e6502db4fc268d5dd302a833eaf7c24ac43c40a912",
+        "ref": "content/13"
+       },
+       {
+        "hash": "ce5d6bb75f42fdbcef06c352941ea2c79cbedbee5e0116fe419efc92e07fa99a",
+        "salt_id": "3bfb9cf9832db5afebaacda8d93918dcd97939ae4aef9b83ae954886d206bc9a",
+        "ref": "content/14"
+       }
+      ],
+      "resolution": null
+     }
+    ],
+    "trigger": {
+     "subject": "00000000-0000-4000-8000-000000000008",
+     "status": "COMPLETED"
+    },
+    "reason_code": null,
+    "reason_text": null
+   },
+   "content_hash": "c0dd7b8732a5d79447ebc18c8ca8431c8670969c365c31c30e694bfb87f6914f"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000013",
+    "node_type": "ExecutionNode",
+    "schema_version": "4.0.0",
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "episode_id": "00000000-0000-4000-8000-000000000001",
+    "sequence_index": 3,
+    "step_name": "read",
+    "agent_id": "agent-α",
+    "executed_at": "2027-01-01T09:00:40.123000+00:00",
+    "duration_ms": null,
+    "issued_at": null,
+    "started_at": null,
+    "finished_at": "2027-01-01T09:00:30.123000+00:00",
+    "input_state": null,
+    "output_state": {
+     "hash": "27c250217717679e09419f50f73afed8a95f4493a8bfbded22a250297c3df951",
+     "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+     "ref": "content/15"
+    },
+    "status": "COMPLETED",
+    "error_detail": null,
+    "error_type": null,
+    "branch_id": null,
+    "batch_id": null,
+    "issue_index": null,
+    "retry_of": null,
+    "late_result_of": "00000000-0000-4000-8000-000000000015",
+    "depends_on": null,
+    "depends_on_complete": null,
+    "descriptor_hash": null,
+    "evidence_hash": null,
+    "failure_reason": null,
+    "failure_scope": null,
+    "conditions": null
+   },
+   "content_hash": "28b9b6456e9d45705c2ecf0694a757d4f6f29348ca4bd378e5331f74259389c1"
+  },
+  {
+   "node": {
+    "node_id": "00000000-0000-4000-8000-000000000016",
+    "node_type": "WorkflowDeclaration",
+    "schema_version": "4.0.0",
+    "episode_id": "00000000-0000-4000-8000-00000000001e",
+    "intention_id": null,
+    "mandate_id": null,
+    "workflow_name": "archive lookup",
+    "workflow_version": "1.0.0",
+    "declared_by": "agent-β",
+    "declared_at": "2027-01-01T09:00:00.123000+00:00",
+    "input_context": {
+     "hash": "4385109c5378a477bcc427f72215633c6a8aae51737c08947e9ef6c4c1c858d4",
+     "salt_id": "52f1d870d351933f6c706b645fd9a7880a0e3417c8676a0751d9e80ac19849e9",
+     "ref": "content/16"
+    },
+    "expected_outputs": null,
+    "timeout_ms": null,
+    "serves_branch": {
+     "episode_id": "00000000-0000-4000-8000-000000000001",
+     "branch_id": "00000000-0000-4000-8000-000000000005",
+     "content_hash": "1d3ae4aecd95504eff52512b7372710173191229ecfba52e2c95a8a0a194cdd3"
+    },
+    "shape_capture": "RECORDED",
+    "status": "DECLARED",
+    "status_updated_at": null,
+    "error_detail": null
+   },
+   "content_hash": "1357687bf71810facb245c33ef2848a2134438d874c0e788c0f927dffb53e1d9"
+  }
+ ]
+}

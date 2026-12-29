@@ -1,11 +1,11 @@
 # ASTP — Context-Commitment Conformance Test Vectors
 
-**Version:** 1.0.0
-**Status:** Stable — ratified with SPEC 6.0.0 in Episode of Record `80e5a2dd-3d9f-45d0-abfb-6489c8caf1b8` ([`docs/RATIFICATION-6.0.0.md`](./docs/RATIFICATION-6.0.0.md)); the values were generated while 6.0.0 was a draft and none changed at ratification
+**Version:** 1.1.0
+**Status:** Stable — follows SPEC 8.0.0, which changes CM-006 only. 1.0.0 was ratified with SPEC 6.0.0 in Episode of Record `80e5a2dd-3d9f-45d0-abfb-6489c8caf1b8` ([`docs/RATIFICATION-6.0.0.md`](./docs/RATIFICATION-6.0.0.md)); the values were generated while 6.0.0 was a draft and none changed at ratification
 **Authors:** Scorched Earth Labs
-**Date:** 2026-09-22
-**Applies To:** SPEC.md 6.0.0 — §4.8 ContextEntryNode, §4.9 Erasure and ErasureTombstone, §5.7 Episode Root version 3, §5.7.3 Context Manifest, §5.8 `spine_algorithm_version` 3, §9.2–§9.3 as extended, G-41, G-42, G-43.
-**Companions:** [CONFORMANCE-REPRODUCIBILITY.md](CONFORMANCE-REPRODUCIBILITY.md) (§5.6–§5.8, `spine_algorithm_version` 0–2), [CONFORMANCE-TRUST.md](CONFORMANCE-TRUST.md) (§16), [CONFORMANCE-LAYER3.md](CONFORMANCE-LAYER3.md) (§21).
+**Date:** 2026-12-29
+**Applies To:** SPEC.md 8.0.0 and 6.0.0 to 7.x — §4.8 ContextEntryNode, §4.9 Erasure and ErasureTombstone, §5.7 Episode Root version 3, §5.7.3 Context Manifest, §5.8 `spine_algorithm_version` 3, §9.2–§9.3 as extended, G-41, G-42, G-43.
+**Companions:** [CONFORMANCE-REPRODUCIBILITY.md](CONFORMANCE-REPRODUCIBILITY.md) (§5.6–§5.8, `spine_algorithm_version` 0–2), [CONFORMANCE-TRUST.md](CONFORMANCE-TRUST.md) (§16), [CONFORMANCE-LAYER3.md](CONFORMANCE-LAYER3.md) (§21), [CONFORMANCE-AUTHOR.md](CONFORMANCE-AUTHOR.md) (`spine_algorithm_version` 4, codicil chain, erasure of everything else).
 
 ---
 
@@ -235,7 +235,7 @@ Full field values are in the vector file's `entries` list. The base Episode's ve
 **CM-006** — Erasure Is Content-Plane and Witnessed
 - **Class:** REQUIRED
 - **Spec Reference:** §4.9.2, §4.9.3, G-43
-- **Description:** after erasure of entry #3: `content_ref` and `salt_ref` NULL, `erasure_state` tombstoned; the entry hash, the manifest hash and the Episode root are unchanged; a codicil tombstone binds the entry's unchanged hash.
+- **Description:** after erasure of entry #3: `content_ref` and `salt_ref` NULL, `erasure_state` tombstoned; the entry hash, the manifest hash and the Episode root are unchanged; a tombstone binds the entry's unchanged hash. The values below are the version 1 tombstone of 6.0.0 to 7.x. An erasure under 8.0.0 writes version 2 (ER-001).
 - **Inputs:**
   ```
   entry #3 before: content_ref=blob://ctx/e3, salt_ref=salt://ctx/e3, erasure_state=present
@@ -250,7 +250,15 @@ Full field values are in the vector file's `entries` list. The base Episode's ve
   context_manifest_hash (unchanged): 94e7681209cb0315427622aee9b22abf832e5e35ba653cf7e692faa413e75df7
   episode_root_hash (unchanged):     22675041b1af6243fe8c72f318ca853a6e775073355c718116c9ac0d19fe0e88
   ```
-- **Failure Condition:** Any sealed value moving; an erased entry reported as an integrity failure; a tombstone outside the codicil chain; content destroyed without the salt or the reverse.
+- **Failure Condition:** Any sealed value moving; an erased entry reported as an integrity failure; content destroyed without the salt or the reverse; a tombstone or codicil that fails the table below.
+- **Where the witness may be (8.0.0).** Entry #3 erased under 8.0.0 has the version 2 tombstone hash `4db8bc1dac442868d6997cefc983bac525cffcbb9290d0dea892f2af13a047d3`. A verifier looks for a tombstone in the spine and in the codicil chain:
+
+  | Tombstone or codicil found | Result |
+  |---|---|
+  | In the spine, or in a chain that verifies | Pass |
+  | Listed in the chain's adoption record | Pass |
+  | Written before 8.0.0, and the Episode has no chain yet | Reported as "unchained, before 8.0.0"; not a failure |
+  | A chain exists, and the codicil is neither in it nor listed | Fail |
 
 **CM-007** — A Salted Commitment Confirms No Guess Once the Salt Is Gone
 - **Class:** REQUIRED
@@ -329,4 +337,4 @@ Full field values are in the vector file's `entries` list. The base Episode's ve
 
 ## 11. Retained Constructions
 
-Nothing here changes a value sealed under `spine_algorithm_version` 0, 1 or 2. RP-001 … RP-011 of [CONFORMANCE-REPRODUCIBILITY.md](CONFORMANCE-REPRODUCIBILITY.md) continue to apply unchanged, and CM-010 above is the statement of that for version 2 seals of Episodes that hold context entries.
+A version 4 seal carries the same `context_manifest_hash` as version 3 (SV-003), so CM-001 to CM-005, CM-007 and CM-008 apply to it unchanged. Nothing here changes a value sealed under `spine_algorithm_version` 0, 1 or 2. RP-001 … RP-011 of [CONFORMANCE-REPRODUCIBILITY.md](CONFORMANCE-REPRODUCIBILITY.md) continue to apply unchanged, and CM-010 above is the statement of that for version 2 seals of Episodes that hold context entries.

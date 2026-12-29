@@ -1,10 +1,10 @@
 # ASTP — Phase 3 Conformance Test Vectors
 
-**Version:** 2.1.0
-**Status:** Stable
+**Version:** 3.0.0
+**Status:** Stable — follows SPEC 8.0.0; 2.1.0 is the version for SPEC 5.2.0 to 7.x
 **Authors:** Scorched Earth Labs
-**Date:** 2026-09-22
-**Applies To:** SPEC.md 5.2.0 §16 (Trust Infrastructure), G-11–G-16. The anchor and witness vectors (§3.1, §4) are the 5.0.0 constructions (`ANCHOR_COMMITMENT:v2:`, `WITNESS_COMMITMENT:v2:`), with expected values pinned in [`vectors/5.0.0/seal-constructions.json`](./vectors/5.0.0/seal-constructions.json); the 4.x forms are retained in SPEC §16.3.2 and §16.4.2 as the definitions of records already written and are not vectors here.
+**Date:** 2026-12-29
+**Applies To:** SPEC.md 8.0.0 §16 (Trust Infrastructure), §4.6 (human gates), G-11–G-18. What 8.0.0 adds has expected values in [`vectors/8.0.0/signatures.json`](./vectors/8.0.0/signatures.json). The anchor and witness vectors (§3.1, §4) are the 5.0.0 constructions (`ANCHOR_COMMITMENT:v2:`, `WITNESS_COMMITMENT:v2:`), with expected values pinned in [`vectors/5.0.0/seal-constructions.json`](./vectors/5.0.0/seal-constructions.json); the 4.x forms are retained in SPEC §16.3.2 and §16.4.2 as the definitions of records already written and are not vectors here.
 **Companion:** [CONFORMANCE-BFM.md](CONFORMANCE-BFM.md) covers SPEC §19 (Branch/Fork/Merge/Aside/Soliloquy/CoherenceFingerprint).
 
 ---
@@ -32,7 +32,7 @@ All hex values are lowercase. All string fields are UTF-8 encoded unless otherwi
 
 ### 2.1 HKDF Derivation Correctness
 
-The vectors below are derivation version 2 (SPEC §16.2.1). A verifier of keys derived under the retained version 1 substitutes `"ariadne.workspace.v1"`, `"ariadne.node.v1:{node_type}"` and `"ariadne.seal.v1"` for the `hkdf_info` values; salts and lengths are unchanged (KH-006).
+KH-001 to KH-003 are derivation version 2, which is retained for Ed25519 keys (SPEC §16.2.1). New keys are derived under version 3, whose values are in KH-008. A verifier of keys derived under the retained version 1 substitutes `"ariadne.workspace.v1"`, `"ariadne.node.v1:{node_type}"` and `"ariadne.seal.v1"` for the `hkdf_info` values; salts and lengths are unchanged (KH-007).
 
 **KH-001** — Workspace Key Derivation
 - **Class:** REQUIRED
@@ -116,10 +116,11 @@ The vectors below are derivation version 2 (SPEC §16.2.1). A verifier of keys d
 
 ---
 
-**KH-006** — Derivation Version Selection
+**KH-007** — Derivation Version Selection
 - **Class:** REQUIRED
 - **Spec Reference:** §16.2.1, §16.2.4, §4.6
-- **Description:** An implementation derives under version 2 by default and reproduces a version 1 key when a record names derivation version 1. The two derivations differ in the `info` string only.
+- **Note:** Published as a second `KH-006` through 2.1.0 of this document. The requirement for versions 1 and 2 is unchanged.
+- **Description:** An implementation derives under the version a record names: 1, 2 or 3. Versions 1 and 2 differ in the `info` string only. New keys use version 3 (KH-008).
 - **Inputs:**
   ```
   root_key_material: 0000000000000000000000000000000000000000000000000000000000000000
@@ -135,6 +136,24 @@ The vectors below are derivation version 2 (SPEC §16.2.1). A verifier of keys d
   an unknown derivation_version is refused
   ```
 - **Failure Condition:** A version 1 key cannot be reproduced (the retained derivation was edited or dropped), or a record's version is ignored and its fingerprint checked against the wrong derivation.
+
+---
+
+**KH-008** — Derivation Version 3 Names the Scheme
+- **Class:** REQUIRED
+- **Spec Reference:** §16.2.1, §16.6, G-16
+- **Description:** The `info` string of a node or seal key ends in the signature scheme, so one secret is never used under two schemes.
+- **Inputs:** root key material, workspace, node and spine root from `keys` in the vector file; `astp.workspace.v3`, `astp.node.v3:episode:{scheme}`, `astp.seal.v3:{scheme}`.
+- **Expected Output:**
+  ```
+  workspace_key:            94498ecb57433c22340103a73b05fb96adaf4623ac08e12ef6ac42babe930128
+  node seed, ed25519:       11a81f054b4449c590f81ece6659177b09db777982c2175015543dea9593ee2b
+  node seed, ml-dsa-65:     28f6f4fff125af587419992cc1b161842f537346e1835083673f9569baf48650
+  seal seed, ed25519:       6792ff805bc25df5276f7537b5439176a25eb07065a38ecb775f78c41453dbd2
+  seal seed, ml-dsa-65:     ae32163b576cc8dd0aa510f8ce2db61e3112a17b9a498bac5b6bbe015a51f8ed
+  ```
+  The `slh-dsa-shake-192s` seeds are 72 bytes and are in the vector file.
+- **Failure Condition:** Any other value; two schemes given one seed; an unregistered scheme accepted.
 
 ---
 
@@ -289,6 +308,14 @@ Fixture (from the vector file): node `550e8400-e29b-41d4-a716-446655440000` (`ep
 
 ---
 
+**TL-008** — Every Receipt for a Node
+- **Class:** REQUIRED for implementations that anchor codicil chains
+- **Spec Reference:** §16.3.3, §4.11.4
+- **Description:** `retrieve_all(node_id, node_type)` returns every receipt for the node from the workspace's authenticated submitter, and no other.
+- **Failure Condition:** An earlier receipt is left out; a receipt from another submitter is returned. CDL-003 of [CONFORMANCE-AUTHOR.md](CONFORMANCE-AUTHOR.md) tests what a verifier does with the result.
+
+---
+
 ## 4. Witness Signature Vectors (§16.4)
 
 Fixture (from the vector file): two records over the same node (`550e8400-e29b-41d4-a716-446655440000`, `episode`, `root` `13be960d1618ebc39541c6deec0d9c86f5ff8c4609538e8091f2644f52625ec7`, `root_version` 2, `sequence_index` 7, `logical_clock` 9, `witnessed_at` `2026-01-01T00:01:00.123000Z`), signed with the RFC 8032 §7.1 TEST 1 and TEST 2 secret keys — Ed25519 signatures are deterministic, so the signatures reproduce to the byte and the public keys are the RFC's.
@@ -323,7 +350,7 @@ Fixture (from the vector file): two records over the same node (`550e8400-e29b-4
 **WS-003** — Signature Form
 - **Class:** REQUIRED
 - **Spec Reference:** §16.4.2, §4.6
-- **Description:** `signature = Ed25519.Sign(sk, bytes.fromhex(commitment_hash))` — over the 32 raw bytes, the same form as HITL signatures. `public_key_fingerprint = SHA3-256(public_key)`. `signature_scheme` is `ed25519`, the one registered scheme.
+- **Description:** `signature = Sign(sk, bytes.fromhex(commitment_hash))` — over the 32 raw bytes, under a registered scheme (§16.6), the same form as HITL signatures. `public_key_fingerprint = SHA3-256(public_key)`. The fixture records use `ed25519`.
 - **Expected Output:** the two signatures above verify under the RFC 8032 public keys.
 - **Failure Condition:** A signature over the hex text of the commitment; a record naming an unregistered scheme treated as valid.
 
@@ -371,6 +398,114 @@ Fixture (from the vector file): two records over the same node (`550e8400-e29b-4
 - **Class:** REQUIRED
 - **Spec Reference:** §16.4.2, §16.4.4
 - **Description:** witness-2's `CUSTOM` role has `role_detail` `notary`; changing it changes the commitment. A `CUSTOM` role with NULL `role_detail` is a different (and unhelpful) claim, not an error of form.
+
+---
+
+### 4.3 Signature Schemes (§16.6)
+
+**SS-001** — Valid, Invalid or Not Checked
+- **Class:** REQUIRED
+- **Spec Reference:** §16.6 rules 1, 3 and 4
+- **Description:** A verifier supports `ed25519` and `ml-dsa-65`. The entries in the vector file verify under both. ML-DSA signing is randomised, so the hashes are over the signatures supplied in the file.
+- **Expected Output:** `signature_entry` hashes:
+  ```
+  invocation (ml-dsa-65):     0a086c2aca584411e8d4640fb1ae181c151120c7028ab08faf979f2bbe3cd2a5
+  resolution (ml-dsa-65):     cc41aa94709b664778dd4a6390e2e1f7741a8cad64d3098fbc098acaba457514
+  resolution (ed25519):       aa86f08c6cb84adc3e1209acc68892e4a884c0e0fb933ac949e7315fc95fd1f5
+  old witness (ed25519):      439ca45ebc0ac946e2d0ca4596e736747c7c273a47e23b29b5214c28fe939add
+  ```
+  A registered scheme the verifier does not implement reads "not checked". A key or signature of the wrong length is invalid.
+- **Failure Condition:** "Not checked" reported as valid or as invalid; ML-DSA used with a context string or in its pre-hash form.
+
+**SS-002** — New Seals Count Post-Quantum Witnesses Only (G-11)
+- **Class:** REQUIRED
+- **Spec Reference:** §16.4.3, G-11
+- **Description:** For a node sealed under 8.0.0, whatever its `root_version`, the WS-008 matching runs over records with a post-quantum scheme.
+- **Inputs:** a threshold of 1 with one valid `ed25519` record; the same with an `ml-dsa-65` record by another witness added; a threshold of 2 with one `witness_id` under both schemes; a threshold of 2 with A under `ml-dsa-65` and B under `ed25519` only.
+- **Expected Output:** not met; met; not met; not met. The `ed25519` record stays valid under G-12.
+- **Failure Condition:** The `ed25519` record is counted, or is reported as invalid; an earlier seal's threshold is judged again.
+
+**SS-003** — A Seal Does Not Proceed on a Doubt
+- **Class:** REQUIRED
+- **Spec Reference:** §16.6 rule 3, G-11
+- **Description:** Count once without the records that were not checked, and once as if they were valid. The result is "not determinable" only if the two counts fall on different sides of the threshold. One valid `ml-dsa-65` record and one unchecked record at threshold 1 is "met".
+- **Failure Condition:** The seal proceeds; the result is reported as met or as not met.
+
+**SS-004** — An Erased Author Cannot Be Compared (G-12)
+- **Class:** REQUIRED
+- **Spec Reference:** §4.10.2 rule 3, G-12
+- **Description:** The erasure's start write records `author_check` on each witness record that exists by then.
+- **Expected Output:** Once the author is erased, a record with `not_self` counts and one with `self` is invalid. One with nothing recorded, such as a record added later, reads "not checkable" and does not count, and a threshold that needed it reads "not re-established". A record marked `self` has lost its `witness_id`, key, fingerprint and signature, and keeps its commitment. The other three conditions of the rest are still checked.
+- **Failure Condition:** A valid record becomes invalid because of the erasure; an unrecorded check is reported as passed; a self-witness is turned into a doubtful one by erasing its author; what was recorded names the author.
+
+**SS-005** — An Erasure Does Not Block the Seal (G-11)
+- **Class:** REQUIRED
+- **Spec Reference:** G-11, §16.4.3
+- **Inputs:** a threshold of 1, an erased author, and in turn: one valid post-quantum record written after the erasure; the same at a threshold of 2; no record; one whose scheme is not implemented; the first again with the author known and equal to the witness.
+- **Expected Output:** The first seal proceeds, and `witness_threshold_exceptions` lists the node, `author_erased` and the record's commitment. None of the others proceeds. A verifier reports the threshold as "not re-established".
+- **Failure Condition:** The record counted; the exception not stored; the exception used where anything but the erasure left the threshold short.
+
+### 4.4 Human Gates Raised Under 8.0.0 (§4.6)
+
+**HG-001** — Gate Hashes
+- **Class:** REQUIRED for the Human-in-the-Loop profile
+- **Spec Reference:** §4.6, §5.7.1
+- **Expected Output:**
+  ```
+  context commitment:   ca1270c50f73a2ac708a667ff9f3fa6ccbd204404f3d5f30f730fa953787b771
+  rationale commitment: ec05f5b77d040adc5dd675f153a06910f20b6221dfef10013d0c4fa0677ac2d1
+  context_hash:         5418b6d71564441a61b24591685ab6a3b7bdab7730b9bbffcb9b630454a9bc06
+  resolution_hash:      b324c0e7e44652e3b830399c2db9ee5d3690224128bd9a3ac619ac6a551bb097
+  node_hash:            73519ef4a598272fe2f650d837556f2ece9099d1935c5bff301c66e3da9c3c6b
+  ```
+- **Failure Condition:** Any other value; a signature removed or added without moving `node_hash`; one salt used for both texts; an empty rationale committed instead of stored as NULL.
+
+**HG-002** — Signed Phases
+- **Class:** REQUIRED for the Human-in-the-Loop profile
+- **Spec Reference:** §4.6 rule 1
+- **Applies to:** gates raised under 8.0.0. An older gate has one `ed25519` signature and stays valid with it.
+- **Expected Output:** An empty list reads "not signed". A list with no post-quantum entry is invalid. Otherwise the order is: invalid if any entry is invalid, then "not checked" if any scheme is not implemented, then valid.
+- **Failure Condition:** One good entry hides a bad one.
+
+**HG-003** — A Gate's Text Can Be Erased
+- **Class:** REQUIRED for the Human-in-the-Loop profile
+- **Spec Reference:** §4.6, §4.9.3, G-17, G-43
+- **Description:** On a concluded gate, erase the context and the rationale. Rebuild its hashes and check its signatures from what is left.
+- **Expected Output:** No hash moves and both signatures verify. Each text reads "content no longer available" where a `gate_text` tombstone names its commitment, and "content missing, no erasure recorded" where none does. A text that is present and does not match its commitment stops the seal. A request made while the gate is `INVOKED` is pending until it concludes.
+- **Failure Condition:** The seal needs a text; the text of a gate still `INVOKED` is destroyed, or the request is refused; either text appears in an audit record.
+
+**HG-004** — Gates Raised Before 8.0.0
+- **Class:** REQUIRED for the Human-in-the-Loop profile
+- **Spec Reference:** §4.6, §4.9.6
+- **Inputs:** `older_gate` in the vector file: the gate before and after its context, its rationale and its resolver's name are erased.
+- **Expected Output:** They keep their version 2 hashes, even when resolved later. A request to erase a person clears the stored names and texts, and is answered with the limit that these gates hold them in the hash. Each cleared field has a `gate_text` tombstone with the `target_hash` in the vector. The member hash is `member_hash` before and after, so the Episode still seals under the version it is on. Afterwards the member reads "not recomputable, text erased".
+- **Failure Condition:** An older gate is given a version 3 hash; the limit is not reported; the erasure leaves the Episode with no version it can seal under; the stored `context_hash` or `resolution_hash` of a 4.x gate is overwritten; a stored version 2 hash is used for a phase from which nothing was erased.
+
+### 4.5 Renewing Signatures (§16.7)
+
+**RN-001** — Renewal and Batch Hashes
+- **Class:** REQUIRED for implementations that write or read renewals
+- **Spec Reference:** §16.7
+- **Expected Output:**
+  ```
+  renewal 1:  8ec3c5593c16f77e62afa37df9fef8abacaa819811624fa395f45a1eef0e7bac
+  renewal 2:  785088fcc830779662e15330f8bc38fbf73900a2d5adf0369cc48231127d28e7
+  batch_root: b374b75db120c460d95c8bd33aa90671863868592ddbbf28c749d7c2349da793
+  ```
+- **Failure Condition:** Any other value; a hash that depends on the order in which signatures were supplied.
+
+**RN-002** — Checked Before It Is Carried
+- **Class:** REQUIRED for implementations that write renewals
+- **Spec Reference:** §16.7 items 2 and 3
+- **Expected Output:** A signature that fails is excluded as `invalid`, one whose key is lost as `key_not_found`, and one that cannot be checked as `scheme_not_implemented`.
+- **Failure Condition:** A signature that was not verified is listed as covered; a failed one is left out without a reason.
+
+**RN-003** — The Report Is for Each Signature
+- **Class:** REQUIRED for implementations that read renewals
+- **Spec Reference:** §16.7 items 4 and 7
+- **Inputs:** one signature covered by an early and a late anchored renewal, another by the late one only, and a forged signature listed as covered.
+- **Expected Output:** The first has the early time and the second the late one. The forged one gains nothing.
+- **Failure Condition:** `renewed_at` or `witnessed_at` reported as evidence of time; the second signature given the early time; "none found" reported as proof that none exists.
 
 ---
 
@@ -575,12 +710,13 @@ The following matrix maps each Phase 3 governance rule to the test vectors that 
 
 | Governance Rule | Description | Test Vectors | Class |
 |----------------|-------------|-------------|-------|
-| **G-11** | Witness threshold (workspace-configured) | WS-005, WS-006 | REQUIRED |
-| **G-12** | Witness commitment integrity | WS-004, WS-005 | REQUIRED |
+| **G-11** | Witness threshold (workspace-configured) | WS-006, WS-008, SS-002, SS-003 | REQUIRED |
+| **G-12** | Witness validity | WS-004 – WS-007, SS-004 | REQUIRED |
 | **G-13** | Chain root integrity | CP-003 | REQUIRED |
 | **G-14** | Anchoring at crystallization | TL-004, TL-005 | REQUIRED |
 | **G-15** | Key version monotonicity | KH-004 | REQUIRED |
-| **G-16** | Node type in key derivation | KH-002, KH-005, KH-006 | REQUIRED |
+| **G-16** | Node type in key derivation | KH-002, KH-005, KH-006, KH-008 | REQUIRED |
+| **G-17** | One resolution, and clearing erased text | HG-003 | REQUIRED for the Human-in-the-Loop profile |
 
 ---
 
@@ -592,7 +728,7 @@ A conforming implementation declares one of two conformance levels:
 The implementation passes all REQUIRED vectors. It correctly implements the protocol surface: key derivation, anchor commitment construction, witness commitment construction, witness record integrity, and chain proof verification.
 
 ### Level 2: Full Conformance
-The implementation passes all REQUIRED and RECOMMENDED vectors. It additionally implements the `TransparencyLogAdapter` round-trip (TL-006, TL-007), the `CUSTOM` role advisory (WS-007), and cross-architecture temporal ordering via anchor receipts (CP-008).
+The implementation passes all REQUIRED and RECOMMENDED vectors. It additionally implements the `TransparencyLogAdapter` round-trip (TL-006, TL-007), the `CUSTOM` role detail (WS-009), and cross-architecture temporal ordering via anchor receipts (CP-008).
 
 ---
 
