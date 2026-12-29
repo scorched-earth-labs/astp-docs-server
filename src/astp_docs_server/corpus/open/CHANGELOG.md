@@ -2,6 +2,42 @@
 
 All notable changes to ASTP (the AI State Tree Protocol). Version numbering follows [VERSIONING.md](./VERSIONING.md).
 
+## [8.0.0] — 2026-12-29
+
+**MAJOR.** Ratified in Episode of Record `26626abd-8932-4a29-b60b-281bcb99be57` (sealed 2026-12-29 under `spine_algorithm_version` 3, `episode_root_hash` `8aa45b985c7830ce00fc5f30cf56a89f3d5d4f1a2681c7b00fa1aaae351f7cd2`), which ratifies `SPEC.md` 8.0.0 as a whole document by content digest `a6189aefc27e1800be808ca11f302920f6c73c088abde8c5194dd6835cc396af`, together with `PROTOCOL-CONFORMANCE.md` 1.2.0 (`c510a6245a5ec0d1e145d4fa49464476245f592515fee256de66ecca9b2918b5`) and `PATENTS.md` 1.2.0 (`5eaaf8cd7ca436c59c89b824ac8a27350e410492df90d369273ccf06ddc32f82`) ([`docs/RATIFICATION-8.0.0.md`](./docs/RATIFICATION-8.0.0.md)). None of the three files is edited after the seal. It binds who wrote each Segment and what was declared about its reasoner, makes people erasable, chains codicils, adds post-quantum signatures, gives Layer 3 a shape, and defines the write intent ledger. It is MAJOR because it changes hash preimages. No earlier construction is edited, and nothing already sealed changes. The 7.0.1 text is retained at [`docs/history/SPEC-v7.md`](./docs/history/SPEC-v7.md), byte for byte (SHA3-256 `36509ae730ed7581a3525d70fcdbae082847a0e75f835b2867dae7cc3becaedf`).
+
+### Added
+- **§4.10 Author and reasoner:** author commitments, reasoner descriptors, evidence of execution and statement records, bound by `hash_version` 3 leaves (§5.2). A person MUST be named by an opaque identifier, in every layer (§4.10.3).
+- **§4.11 Codicil chain:** `CODICIL:v1:`, an adoption record for codicils written before 8.0.0, and the anchoring of the chain head.
+- **§5.8 `spine_algorithm_version` 4,** and §5.8.2, which version an Episode seals under. §5.2.3 says how Segments written before 8.0.0 get their author commitments.
+- **§16.6 Signature schemes:** `ml-dsa-65` is the default for new signatures, and `slh-dsa-shake-192s` is registered. **§16.7:** renewal of signatures that no sealed root commits.
+- **§12.5 to §12.9 Ledger:** entry fields, pre and post state, the status `NOT_PERFORMED`, recovery, the provisional window and gap records.
+- **§21 Part V, Layer 3 `4.0.0`:** goals, branches, forks, outcomes and merges; erasable content; defined times and what may be concluded from them; failed work with its causes.
+- **§9.2:** the Segment excerpt.
+- **New companions:** [`CONFORMANCE-AUTHOR.md`](./CONFORMANCE-AUTHOR.md), [`CONFORMANCE-LEDGER.md`](./CONFORMANCE-LEDGER.md) and [`IMPLEMENTATION-AUTHOR.md`](./IMPLEMENTATION-AUTHOR.md).
+
+### Changed
+- **§4.9 Erasure** is one resumable operation for context entries, authors, components, Segment content and gate text, witnessed by `ERASURE_TOMBSTONE:v2:` and ledgered as `CONTENT_ERASE`. In an Episode that still takes Segments, a Segment carries the tombstone.
+- **§4.6 Human gates** raised under 8.0.0 hold signature lists, which the Episode root commits, and erasable context and rationale. A gate raised earlier can still be sealed after an erasure clears one of its fields (§4.9.6).
+- **§5.7:** the exclusion set is over leaf hashes (`EXCLUSION:v3:`). Spine-state fields carry a version label (§5.7.1).
+- **G-1, G-11, G-12, G-17, G-41, G-42, G-43** are amended to match. For a node sealed under 8.0.0, G-11 counts only witnesses that sign with a post-quantum scheme, and one exception is defined: a first seal that is short only because its author was erased proceeds, and says so.
+- **§12.1 invariant 3:** an intent to write is kept; provisional content still never becomes a record.
+- **§16.2.1:** key derivation version 3 includes the signature scheme.
+- **§19.3:** `target_merkle_root_post` and "the spine tip" are described as what they are.
+- **§21:** `PRECEDES` has no default label, and `SkillInvocation.invoked_at` may be NULL.
+- **G-40 and §5.8.2:** an Episode whose identifier is not a UUID cannot be sealed under version 2 *or any later version*. An unsealed Episode that no later version can seal, because of its identifier or because of a structural node written before 8.0.0, is sealed under version 1, and the reason is reported.
+- **`PROTOCOL-CONFORMANCE.md` 1.2.0:** the author surface, the codicil chain and the full ledger are Core; sealing is under version 4; a claim states more (§8). Its deferred items (§11) stay deferred. **`PATENTS.md` 1.2.0** adds the 8.0.0 row, so the patent pledge covers 8.0.0.
+- **Companions revised:** `CONFORMANCE-TRUST.md` 3.0.0 (schemes, G-11, human gates, renewal; the second vector published as `KH-006` is now `KH-007`), `CONFORMANCE-LAYER3.md` 2.0.0 (`4.0.0` field lists; content, shape and time vectors), `CONFORMANCE-CONTEXT.md` 1.1.0 (CM-006 only), `CONFORMANCE-REPRODUCIBILITY.md` 1.4.0 (pointers only), `IMPLEMENTATION-PHASE3.md` 3.0.0 and `IMPLEMENTATION-CONTEXT.md` 1.1.0 (§5).
+
+### Reference package (`astp` 4.0.0)
+- The 8.0.0 constructions and operations are implemented beside the released ones.
+- **The adapter decides which records are written.** A store that also implements `RecordStoreV8` gets 8.0.0 records from the branch, merge and context operations; any other store gets what it got before.
+- `astp.core.seal_version` decides which version an Episode seals under, fixes it at the first write and rechecks it for a verifier.
+- The branch operations tie `FORK_RESOLVE` to the hash of its audit record.
+- `proof_of_record` and `reproduce_episode_root` cover `spine_algorithm_version` 4. The exported document names no author.
+- **Changed defaults.** `KEY_DERIVATION_VERSION_CURRENT` is 3. `derive_workspace_key`, `derive_node_key` and `derive_seal_key` still make version 2 keys unless told otherwise, so an upgrade changes no existing key. `NodeKeyRecord.derivation_version` has no default. A new `SegmentPayload` leaves its author out of `content_hash`; pass `content_hash_form=None` to recompute an older one.
+- `cryptography` 48 or later is required, for ML-DSA. SLH-DSA is not implemented.
+
 ## [7.0.1] — 2026-12-11
 
 **PATCH.** Errata: §21 states its requirements without naming an implementation. No requirement changes. Released by pull request under `GOVERNANCE.md`; not separately ratified. `PATENTS.md` §4.1 and `PROTOCOL-CONFORMANCE.md` are unchanged and continue to identify 7.0.0 by digest; they do not list 7.0.1. `CONFORMANCE-LAYER3.md` moves to 1.3.0.

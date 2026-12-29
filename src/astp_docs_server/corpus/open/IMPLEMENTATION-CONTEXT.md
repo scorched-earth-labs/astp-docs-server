@@ -1,11 +1,11 @@
 # ASTP — Context Commitment Implementation Guide
 
-**Version:** 1.0.0
-**Status:** Stable for the reference package; the reference deployment's adoption is recorded in §7 and is not complete
+**Version:** 1.1.0
+**Status:** Stable for the reference package — §5 follows SPEC 8.0.0; the reference deployment's adoption is recorded in §7 and is not complete
 **Authors:** Scorched Earth Labs
-**Date:** 2026-09-22
-**Applies To:** [`SPEC.md`](./SPEC.md) 6.0.0 — §4.8 ContextEntryNode, §4.9 Erasure, §5.7 Episode Root version 3, §5.7.3 Context Manifest, §5.8 `spine_algorithm_version` 3, §9.2–§9.3, §11, §12.4.1 `CONTEXT_COMMIT`, G-41 … G-43
-**Companions:** [CONFORMANCE-CONTEXT.md](CONFORMANCE-CONTEXT.md) (CM-001 … CM-010), [`vectors/6.0.0/`](./vectors/6.0.0/), [IMPLEMENTATION-PHASE3.md](IMPLEMENTATION-PHASE3.md)
+**Date:** 2026-12-29
+**Applies To:** [`SPEC.md`](./SPEC.md) 6.0.0 to 8.0.0 — §4.8 ContextEntryNode, §4.9 Erasure, §5.7 Episode Root version 3, §5.7.3 Context Manifest, §5.8 `spine_algorithm_version` 3, §9.2–§9.3, §11, §12.4.1 `CONTEXT_COMMIT`, G-41 … G-43
+**Companions:** [CONFORMANCE-CONTEXT.md](CONFORMANCE-CONTEXT.md) (CM-001 … CM-010), [`vectors/6.0.0/`](./vectors/6.0.0/), [IMPLEMENTATION-PHASE3.md](IMPLEMENTATION-PHASE3.md), [IMPLEMENTATION-AUTHOR.md](IMPLEMENTATION-AUTHOR.md) (sealing under version 4, and all other erasure)
 
 ---
 
@@ -82,7 +82,9 @@ seal = compute_episode_seal_v3(episode_id, segment_seal_inputs, capture_posture=
 
 ## 5. Erasure
 
-The content plane is the deployment's. The sequence of §4.9.2 is:
+**Under 8.0.0,** use `astp.core.erasure_v2.erase_content(…, kind="context_entry", target_hash=<entry_hash>)`. It declares the intent, destroys the salt, then the content, clears `content_ref` and `salt_ref`, and writes a version 2 tombstone. Repeat the call with the same `job_id` until it returns `done`. The salt and the content do not have to be destroyed in one transaction, and in two stores they cannot be. The ledger entry and the fixed order make an interruption safe instead. See [IMPLEMENTATION-AUTHOR.md §7](IMPLEMENTATION-AUTHOR.md).
+
+**Under 6.0.0 to 7.x,** the content plane is the deployment's and the sequence is:
 
 1. Destroy the content at `content_ref`.
 2. Destroy the salt at `salt_ref` — **atomically with 1**. A salt that survives its content, or the reverse, is an erasure that did not happen. Keep salts in a namespace separate from content (§4.8.3) and delete the pair in one transaction.

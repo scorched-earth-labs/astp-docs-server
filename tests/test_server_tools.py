@@ -78,19 +78,59 @@ def test_get_test_vectors_returns_the_vendored_file_with_its_digest():
     files = list_test_vector_files()
     if not files:
         pytest.skip("no vendored test vectors (run scripts/vendor_corpus.py)")
-    out = load_test_vectors()
-    assert out["path"].startswith("vectors/") and out["path"].endswith(".json")
-    assert len(out["sha256"]) == 64 and out["version"] == out["available_versions"][-1]
+    assert load_test_vectors()["version"] == load_test_vectors()["available_versions"][-1]
     five = load_test_vectors("5.0.0")
+    assert len(five["sha256"]) == 64
     assert five["path"] == "vectors/5.0.0/seal-constructions.json"
     v = five["vectors"]
     assert "episode_root_v2" in v and "witness_and_anchor_v2" in v and "audit_records_v2" in v
-    if "6.0.0" in out["available_versions"]:
+    if "6.0.0" in five["available_versions"]:
         six = load_test_vectors("6.0.0")
         assert six["path"] == "vectors/6.0.0/context-commitment.json"
         assert "context_manifest_v1" in six["vectors"] and "episode_root_v3" in six["vectors"]
     with pytest.raises(FileNotFoundError, match="available"):
         load_test_vectors("0.0.1")
+
+
+def test_every_vector_file_can_be_reached():
+    """Each file is served under its version and name, so a version that adds a
+    file cannot have it left out unnoticed."""
+    from astp_docs_server.open_corpus import list_test_vector_files, load_test_vectors
+
+    for rel in list_test_vector_files():
+        _, version, filename = rel.split("/")
+        assert load_test_vectors(version, name=filename)["path"] == rel
+
+
+def test_a_version_with_several_vector_files_lists_them(tmp_path):
+    import json
+
+    from astp_docs_server.open_corpus import load_test_vectors, open_corpus_fingerprint
+
+    (tmp_path / "SPEC.md").write_text("# Spec\n")
+    for version, name in (("6.0.0", "one"), ("10.0.0", "a"), ("10.0.0", "brand-new")):
+        path = tmp_path / "vectors" / version / f"{name}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"status": "x", name: 1}))
+    d = str(tmp_path)
+    listed = load_test_vectors(protocol_dir=d)                              # newest, by number and not by text
+    assert listed["version"] == "10.0.0" and "vectors" not in listed
+    assert [(f["name"], f["contents"]) for f in listed["files"]] == [("a", ["status", "a"]), ("brand-new", ["status", "brand-new"])]
+    for spelling in ("brand-new", "brand-new.json", "vectors/10.0.0/brand-new.json"):
+        got = load_test_vectors("10.0.0", d, spelling)
+        assert got["vectors"]["brand-new"] == 1 and got["sha256"] == listed["files"][1]["sha256"]
+    assert load_test_vectors("6.0.0", d)["vectors"]["one"] == 1             # one file: returned as before
+    with pytest.raises(FileNotFoundError, match="brand-new"):
+        load_test_vectors("10.0.0", d, "missing")
+    before = open_corpus_fingerprint(d)
+    (tmp_path / "vectors/10.0.0/brand-new.json").write_text("{}")
+    assert open_corpus_fingerprint(d) != before                             # a running bot notices
+
+
+def test_vector_families_with_a_digit_resolve(r):
+    """L3-001 to L3-010 and G41-001 need astp-docs 0.2.1."""
+    assert tools.get_conformance_vectors(r, "L3")["count"] == 10
+    assert tools.get_conformance_vectors(r, "G41-001")["count"] == 1
 
 
 def test_mcp_entry_point_imports():

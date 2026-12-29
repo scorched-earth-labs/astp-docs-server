@@ -1,11 +1,11 @@
 # ASTP — Phase 3 Implementation Guide
 
-**Version:** 2.0.0
-**Status:** Stable
+**Version:** 3.0.0
+**Status:** Stable — follows SPEC 8.0.0; 2.0.0 is the version for SPEC 5.1.0 to 7.x
 **Authors:** Scorched Earth Labs
-**Date:** 2026-09-19
-**Applies To:** SPEC.md 5.1.0 §16 (Trust Infrastructure) and §4.6 (HITL, Appendix C). The anchor and witness constructions below are the 5.0.0 forms; the 4.x forms remain in SPEC §16.3.2 / §16.4.2 as the definitions of records already written.
-**Conformance Reference:** Phase 3 Conformance Test Vectors v1.0.0
+**Date:** 2026-12-29
+**Applies To:** SPEC.md 8.0.0 §16 (Trust Infrastructure) and §4.6 (HITL, Appendix C). The anchor and witness constructions below are the 5.0.0 forms; the 4.x forms remain in SPEC §16.3.2 / §16.4.2 as the definitions of records already written.
+**Conformance Reference:** [CONFORMANCE-TRUST.md](CONFORMANCE-TRUST.md) 3.0.0
 
 ---
 
@@ -45,7 +45,7 @@ Your implementation MUST be designed against `CognitiveNode`, not `Episode`. If 
 - Any `episode_id` field in audit or retrieval records → must become `node_id`
 - Any `episode`-scoped language in the key hierarchy → must become `node`-scoped
 
-Phase 3 introduces `node_type` as a first-class participant in key derivation (G-16). An implementation that hard-codes `"episode"` in its key derivation will fail KH-002 and KH-006.
+Phase 3 introduces `node_type` as a first-class participant in key derivation (G-16). An implementation that hard-codes `"episode"` in its key derivation will fail KH-002 and KH-008.
 
 ### 2.3 Cryptographic Dependencies
 
@@ -55,7 +55,7 @@ Phase 3 requires:
 |-----------|--------------|
 | HKDF | RFC 5869, instantiated with SHA3-256 as the hash function |
 | SHA3-256 | FIPS 202 |
-| Signing | Ed25519 (RFC 8032) over the 32 raw bytes of a commitment — the one registered scheme (§2.5.2, §16.4.2) |
+| Signing | A registered scheme (§16.6) over the 32 raw bytes of a commitment. `ml-dsa-65` (FIPS 204, pure form, empty context) is the default for new signatures. `ed25519` (RFC 8032) stays valid. `slh-dsa-shake-192s` (FIPS 205) is registered; the reference package does not implement it and reports it as "not checked" |
 | Canonical field encoding | SPEC §5.1.1 — the byte form of every commitment; `astp.protocol.encoding` |
 | Canonical JSON | RFC 8785 + NFC, where a preimage carries a document (§5.1.2); not used by the §16 commitments |
 
@@ -84,7 +84,7 @@ Seal Key
 
 ### 3.2 HKDF Parameterization
 
-> **Derivation versions (SPEC 5.2.0 §16.2.1).** The `info` strings below are derivation version 2. Keys derived before 5.2.0 used version 1 — `ariadne.workspace.v1`, `ariadne.node.v1:{node_type}`, `ariadne.seal.v1` — which is retained: a signed record carries the `derivation_version` (`key_derivation_version` on a `HITLEventNode`) of the key that made it, a record without one is version 1, and a verifier that re-derives a key selects the version the record names. The reference package exposes both through `derivation_version=`.
+> **Derivation versions (SPEC 5.2.0 §16.2.1).** The `info` strings below are derivation version 2, for Ed25519 keys that already exist. **New keys use version 3 (8.0.0),** whose `info` ends in the signature scheme: `astp.node.v3:{node_type}:{scheme}` and `astp.seal.v3:{scheme}`, from a workspace key under `astp.workspace.v3`. What it derives is the seed for key generation (`derive_workspace_key_v3`, `derive_node_seed_v3`, `derive_seal_seed_v3`; `private_key_from_seed`). Keys derived before 5.2.0 used version 1 — `ariadne.workspace.v1`, `ariadne.node.v1:{node_type}`, `ariadne.seal.v1` — which is retained: a signed record carries the `derivation_version` (`key_derivation_version` on a `HITLEventNode`) of the key that made it, a record without one is version 1, and a verifier that re-derives a key selects the version the record names. The reference package exposes both through `derivation_version=`.
 
 All HKDF derivations in ASTP use the following fixed parameters unless the level-specific description overrides them:
 
@@ -169,7 +169,7 @@ Key rotation is triggered by implementation policy (e.g., time-based, event-base
 
 ### 3.7 Conformance Checkpoint: Key Hierarchy
 
-Run vectors **KH-001 through KH-006** before proceeding.
+Run vectors **KH-001 through KH-008** before proceeding.
 
 | Vector | What it verifies |
 |--------|----------------|
@@ -179,6 +179,8 @@ Run vectors **KH-001 through KH-006** before proceeding.
 | KH-004 | Key version monotonicity enforcement (G-15) |
 | KH-005 | No code path derives a node key without node_type |
 | KH-006 | Cross-implementation HKDF consistency |
+| KH-007 | The derivation version is the one the record names |
+| KH-008 | Version 3: one seed for each scheme |
 
 KH-006 requires a second conforming implementation to compare against. If you are the first implementation, publish your KH-001 output to the conformance registry and proceed — KH-006 will be verified when a second implementation is available.
 
@@ -311,20 +313,20 @@ witness_commitment = SHA3-256( "WITNESS_COMMITMENT:v2:"
 `root` is the node's outermost sealed commitment (the Episode root for an Episode; the spine root for a node type with no manifests) and `root_version` the construction that produced it. Because `witness_id` and `witnessed_at` are bound, two witnesses of one root have two commitments, and a record copied under another name is cryptographically invalid rather than merely uncounted (WS-005).
 
 ```python
-from astp.protocol.witness_v2 import sign_witness_record_v2
+from astp.protocol.witness_v3 import sign_witness_record
 
-record = sign_witness_record_v2(
-    private_key,                                  # Ed25519PrivateKey
+record = sign_witness_record(
+    private_key,                                  # its type decides signature_scheme; ML-DSA-65 for new records
     witness_id="reviewer-7", node_id=node.node_id, node_type=node.node_type,
-    root=seal.episode_root_hash, root_version=2,
+    root=seal.episode_root_hash, root_version=seal.spine_algorithm_version,
     sequence_index=seal.leaf_count - 1, logical_clock=logical_clock,
     witnessed_at=now, role="REVIEWER", role_detail=None,
 )
-# record.commitment_hash, record.signature (64 bytes over the raw commitment),
-# record.public_key (32 bytes), record.public_key_fingerprint (SHA3-256 of it)
+# record.commitment_hash, record.signature (over the raw commitment),
+# record.public_key, record.public_key_fingerprint (SHA3-256 of it)
 ```
 
-The signature is Ed25519 over the 32 raw bytes of the commitment — `Sign(sk, bytes.fromhex(commitment_hash))`, the same form as the HITL signatures of §4.6. `ed25519` is the one registered scheme; the registry is extensible by amendment and the commitment is scheme-independent. The 4.x pipe-delimited commitment (`node_id|node_type|spine_root|sequence_index|logical_clock|role`) bound neither the witness nor the time and is retained in SPEC §16.4.2 only as the definition of records already written.
+The signature is over the 32 raw bytes of the commitment — `Sign(sk, bytes.fromhex(commitment_hash))`, the same form as the HITL signatures of §4.6. The commitment is the same under every scheme, and its construction did not change in 8.0.0. The 4.x pipe-delimited commitment (`node_id|node_type|spine_root|sequence_index|logical_clock|role`) bound neither the witness nor the time and is retained in SPEC §16.4.2 only as the definition of records already written.
 
 ### 5.3 WitnessRecord Lifecycle
 
@@ -348,20 +350,16 @@ A `WitnessRecord` is created when an agent or external system witnesses a node s
 On receipt of a `WitnessRecord`, verify it before storing it as valid or counting it. Validity is four executable conditions, checked in order, the first failure reported:
 
 ```python
-from astp.protocol.witness_v2 import check_witness_record_v2, WitnessInvalid
+from astp.protocol.witness_v3 import check_witness_record
 
-try:
-    check_witness_record_v2(record, node_author=node.authored_by)
-except WitnessInvalid as why:
-    store_as_invalid(record, reason=str(why))   # recorded, never valid, never counted
-else:
-    store_as_valid(record)
+result = check_witness_record(record, node_author)   # None if the author was erased
+# "valid" | "invalid" | "not_checked" | "author_not_checkable"
 ```
 
 1. `commitment_hash` recomputes from the record's fields.
 2. `public_key_fingerprint == SHA3-256(public_key)`.
-3. `signature` verifies under `public_key` over the raw commitment, under the registered scheme the record names.
-4. `witness_id != node.authored_by` — a party cannot witness its own claim; a self-witness is not an attestation.
+3. `signature` verifies under `public_key` over the raw commitment, under the registered scheme the record names. A registered scheme you do not implement is "not checked", which is neither valid nor invalid.
+4. `witness_id != node.authored_by` — a party cannot witness its own claim; a self-witness is not an attestation. Once the author is erased this cannot be checked, and the record says "author not checkable" instead of failing.
 
 Whether the named key belongs to the named witness is your workspace key registry's question — outside the preimage and outside G-12. Check it at the same point, as policy.
 
@@ -370,11 +368,12 @@ Whether the named key belongs to the named witness is your workspace key registr
 The threshold value is workspace-configured per node type; **how you count is protocol-fixed**. Each valid record is an edge between a name (`witness_id`) and a key (`public_key_fingerprint`); the count is the size of a **maximum bipartite matching** — one key cannot count twice under two names, one name cannot count twice under two keys, and the answer must not depend on record order.
 
 ```python
-from astp.protocol.witness_v2 import enforce_witness_threshold_v2
+from astp.protocol.witness_v3 import enforce_witness_threshold
 
-enforce_witness_threshold_v2(valid_records, node_author=node.authored_by,
-                             min_counter_signatures=policy.min_counter_signatures[node.node_type])
+enforce_witness_threshold(records, node_author, policy.min_counter_signatures[node.node_type])
 ```
+
+**For a node sealed under 8.0.0, only post-quantum witnesses count** (G-11). An Ed25519 record stays valid and is stored, but it does not count toward a new threshold. If a record you could not check would decide the result, the threshold is "not determinable" and the seal does not proceed. Give every required witness a post-quantum key before you start sealing under version 4. Seals made earlier are judged by the rule they were made under.
 
 **Common implementation mistakes:** counting rows; deduplicating names only (a keyholder registers twice); deduplicating keys only (one identity with two keys double-counts); a greedy pass (A/k₁, A/k₂, B/k₁ admit two witnesses — A/k₂ and B/k₁ — and greedy finds one). CONFORMANCE-TRUST.md WS-008 pins the cases.
 
@@ -637,7 +636,7 @@ Step 5: Governance Rule Audit
 
 | Rule | Description | Implementation Requirement |
 |------|-------------|--------------------------|
-| G-11 | Witness threshold (workspace-configured) | `count_valid_witnesses()` counts distinct `witness_id` values; threshold is per `node_type` |
+| G-11 | Witness threshold (workspace-configured) | Maximum matching of names to keys, over post-quantum records for a node sealed under 8.0.0; threshold is per `node_type` |
 | G-12 | Witness commitment integrity | Recompute `commitment_hash` from fields on every `WitnessRecord` receipt; reject mismatches |
 | G-13 | Chain root integrity | `verify_proof_chain()` condition 4: recompute `chain_root` and compare |
 | G-14 | Anchoring at crystallization | `adapter.submit()` called synchronously within the crystallization state transition |
@@ -669,8 +668,8 @@ Step 5: Governance Rule Audit
 
 An implementation declaring Phase 3 conformance MUST:
 
-1. Pass all REQUIRED vectors in the Phase 3 Conformance Test Vectors (v2.0.0)
-2. Publish cross-implementation consistency values for KH-001, KH-006, WS-001, and TL-003 to the conformance registry
+1. Pass all REQUIRED vectors in the Phase 3 Conformance Test Vectors (v3.0.0)
+2. Publish cross-implementation consistency values for KH-001, KH-006, KH-008, WS-001, and TL-003 to the conformance registry
 3. Declare a conformance level: **Level 1** (REQUIRED vectors only) or **Level 2** (REQUIRED + RECOMMENDED)
 4. Reference the SPEC.md version and Conformance Test Vectors version against which conformance was verified
 
@@ -684,6 +683,8 @@ Conformance declarations are per-version. A declaration against one SPEC version
 
 Phase 4 adds Human-in-the-Loop (HITL) events as first-class nodes in the ASTP State Tree. HITL events record human oversight decisions with cryptographic attestation and Merkle spine participation.
 
+**Gates raised under 8.0.0** use `astp.core.hitl_v3` and the `HITL_*:v3:` constructions. The context and the rationale are committed with a salt each, so they can be erased; signatures are lists, and each signed phase needs a post-quantum one. The lifecycle, G-17 and G-18 are as below. The version 2 constructions named below stay in force for gates raised earlier, even when those are resolved later. See [IMPLEMENTATION-AUTHOR.md §10](IMPLEMENTATION-AUTHOR.md) and HG-001 to HG-004.
+
 ### C.1 Implementation Sequence
 
 Phase 4 builds on Phase 3 infrastructure. Implement in this order:
@@ -696,7 +697,7 @@ Phase 4 builds on Phase 3 infrastructure. Implement in this order:
 
 4. **Episode status transitions** — On blocking gate invocation (APPROVAL_REQUIRED, COMPLIANCE_CHECKPOINT), transition episode to `PENDING_HITL`. On resolution, if no remaining pending gates, transition back to `ACTIVE`.
 
-5. **Cryptographic attestation** — Sign `context_hash` with the agent's Ed25519 key at invocation. Sign `resolution_hash` with the human's Ed25519 key at resolution. Both use the Phase 3 HKDF key hierarchy with `entity_type` parameter ("agent" or "user").
+5. **Cryptographic attestation** — Sign `context_hash` with the agent's key at invocation. Sign `resolution_hash` with the human's key at resolution. Both use the Phase 3 HKDF key hierarchy with `entity_type` parameter ("agent" or "user").
 
 6. **Not a spine leaf; a structural-manifest member** — A concluded HITL event's `node_hash` records the decision. It is **not** a spine leaf — the spine is the Episode's non-ephemeral Segments and nothing else (SPEC §5.6) — and MUST NOT be passed to the spine computation. Under `spine_algorithm_version` 2 it is committed through the structural manifest (SPEC §5.7.1): every `RESOLVED`, `TIMED_OUT` or `ESCALATED` event is a member, computed from its stored fields at seal time; an `INVOKED` event is not. Under `spine_algorithm_version` 0 and 1 no seal included HITL hashes.
 

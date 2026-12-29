@@ -1,0 +1,761 @@
+{
+  "status": "Ratified with SPEC 8.0.0 (Episode of Record 26626abd-8932-4a29-b60b-281bcb99be57). Every value is fixed: a construction never changes in place, so a different value is a new versioned construction.",
+  "hash": "SHA3-256 over the domain prefix and the SPEC 5.1.1 field encoding",
+  "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+  "authors": {
+    "human": {
+      "authored_by": "person-é",
+      "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+      "author_commitment": "39b6bed03218e176d055c721193fd97a8310a918db3e7cbe80cae3a7b76a047f"
+    },
+    "agent": {
+      "authored_by": "agent-α",
+      "salt_hex": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "salt_id": "779159a9bd055dffa14597e6502db4fc268d5dd302a833eaf7c24ac43c40a912",
+      "author_commitment": "b80b564ed9fc659b714c7b91db7740f2c54be870e11ee9dab8390ace1cfdf300"
+    },
+    "system": {
+      "authored_by": "scheduler",
+      "salt_hex": null,
+      "salt_id": null,
+      "author_commitment": "bfb7bbfa0ed6b97fdb3b9e8a08e9883a0dbe0b56e9934418f328a213a7a84cbc"
+    },
+    "eraser": {
+      "authored_by": "privacy-officer",
+      "salt_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "author_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e"
+    }
+  },
+  "component_values": {
+    "model_identifier": "model-x-1",
+    "instructions": "Answer in {language}. Révisé.",
+    "sampling_parameters": "{\"temperature\":0.2}"
+  },
+  "base_weights_digest": "7949469223f7c88cd7a5fc7b8c0930fbff9fe1caf319d74eee343d4841a6acef",
+  "component_salt_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+  "descriptors": {
+    "hosted_agent": {
+      "author_kind": "agent",
+      "components": [
+        {
+          "component_type": "model_identifier",
+          "capture_state": "captured",
+          "digest_scheme": null,
+          "strength": "attested",
+          "commitment": "d50241ab7082077b06d158d41ad067c38cdc75870ac5b5860e383e4555601362",
+          "salt_id": null
+        },
+        {
+          "component_type": "instructions",
+          "capture_state": "captured",
+          "digest_scheme": null,
+          "strength": "verifiable",
+          "commitment": "6d623a8b1a22689e07fbcfb7b67bdec51f719d27d0e1f195f76a8625e18b78d8",
+          "salt_id": null
+        },
+        {
+          "component_type": "sampling_parameters",
+          "capture_state": "captured",
+          "digest_scheme": null,
+          "strength": "verifiable",
+          "commitment": "b2900c693bedd49968bf39a59002c5758d94ba1ffbd4efa0df99dc2f3e37c042",
+          "salt_id": null
+        },
+        {
+          "component_type": "tool_definitions",
+          "capture_state": "absent",
+          "digest_scheme": null,
+          "strength": null,
+          "commitment": null,
+          "salt_id": null
+        },
+        {
+          "component_type": "base_weights",
+          "capture_state": "declared_incomplete",
+          "digest_scheme": null,
+          "strength": null,
+          "commitment": null,
+          "salt_id": null
+        },
+        {
+          "component_type": "adapter",
+          "capture_state": "declared_incomplete",
+          "digest_scheme": null,
+          "strength": null,
+          "commitment": null,
+          "salt_id": null
+        }
+      ],
+      "descriptor_hash": "239133083538042a7e4c54e117aacffc02617f7257fed308e63c8747c9c7c7ca"
+    },
+    "local_agent": {
+      "author_kind": "agent",
+      "components": [
+        {
+          "component_type": "model_identifier",
+          "capture_state": "captured",
+          "digest_scheme": null,
+          "strength": "verifiable",
+          "commitment": "8b8b9847da8f4e6475fd2d83204bc76496db2efd47675fdd04fcc96a1efe38ed",
+          "salt_id": "97ad09f02d108583f78dfff3905948f6ad84d8e575cff92838d4f7c6021cb543"
+        },
+        {
+          "component_type": "instructions",
+          "capture_state": "captured",
+          "digest_scheme": null,
+          "strength": "verifiable",
+          "commitment": "6d623a8b1a22689e07fbcfb7b67bdec51f719d27d0e1f195f76a8625e18b78d8",
+          "salt_id": null
+        },
+        {
+          "component_type": "sampling_parameters",
+          "capture_state": "captured",
+          "digest_scheme": null,
+          "strength": "verifiable",
+          "commitment": "b2900c693bedd49968bf39a59002c5758d94ba1ffbd4efa0df99dc2f3e37c042",
+          "salt_id": null
+        },
+        {
+          "component_type": "tool_definitions",
+          "capture_state": "absent",
+          "digest_scheme": null,
+          "strength": null,
+          "commitment": null,
+          "salt_id": null
+        },
+        {
+          "component_type": "base_weights",
+          "capture_state": "captured",
+          "digest_scheme": "example-tree-sha3-256",
+          "strength": "verifiable",
+          "commitment": "706e7984b46d6673e793d8db05a9b4f1c19ea1847ea77e519ee88d96a719422a",
+          "salt_id": null
+        },
+        {
+          "component_type": "adapter",
+          "capture_state": "absent",
+          "digest_scheme": null,
+          "strength": null,
+          "commitment": null,
+          "salt_id": null
+        }
+      ],
+      "descriptor_hash": "bd49b03868f982377a9c4661c0a5568917d35dfe3360a0c58c7fce6e96bb0a84"
+    },
+    "human": {
+      "author_kind": "human",
+      "components": [],
+      "descriptor_hash": "109a9159914ce3aada0c6a06b99e07b3a2981204ea08fe0ce9f919620963dc6a"
+    },
+    "system": {
+      "author_kind": "system",
+      "components": [],
+      "descriptor_hash": "53c8f7caf2dd8c2ee3a7789710e2b927490add8da9e0b025af05f6f8f121b72f"
+    }
+  },
+  "evidence": {
+    "entries": [
+      [
+        "example/tee-quote",
+        "1c38693718668dd5551e977e656c8a493e7d72474407100c4394d4a06237a0cc",
+        null
+      ]
+    ],
+    "evidence_hash": "7cbc89e1e75d56f119b124567c91ff8956d59830d6e26510a7d2519f7373fac4"
+  },
+  "statement": {
+    "first_segment_id": "00000000-0000-4000-8000-000000000001",
+    "last_segment_id": "00000000-0000-4000-8000-000000000005",
+    "subject_author_commitment": "b80b564ed9fc659b714c7b91db7740f2c54be870e11ee9dab8390ace1cfdf300",
+    "subject_author_salt_id": "779159a9bd055dffa14597e6502db4fc268d5dd302a833eaf7c24ac43c40a912",
+    "component_type": "base_weights",
+    "digest_scheme": "example-tree-sha3-256",
+    "strength": "attested",
+    "commitment": "706e7984b46d6673e793d8db05a9b4f1c19ea1847ea77e519ee88d96a719422a",
+    "salt_id": null,
+    "content_hash": "e7fb4ab206653bda85e2c7bd58ecb3f7c505fb646a497968a22912ff40a41bbb"
+  },
+  "segments": [
+    {
+      "node_id": "00000000-0000-4000-8000-000000000000",
+      "node_type": "segment",
+      "schema_version": "1.0.0",
+      "sequence_index": 0,
+      "content_hash": "aa6c290f56f0f7eb3a8da563ae72efc5d10cc89b88a3112c612d8e3825e20aad",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "39b6bed03218e176d055c721193fd97a8310a918db3e7cbe80cae3a7b76a047f",
+      "author_salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+      "descriptor_hash": null,
+      "evidence_hash": null,
+      "leaf_hash_v3": "b34db9b44d7d5dc89120d23a555a0e9d98d46079a7c70847123f5af3f028bfda"
+    },
+    {
+      "node_id": "00000000-0000-4000-8000-000000000001",
+      "node_type": "segment",
+      "schema_version": "1.0.0",
+      "sequence_index": 1,
+      "content_hash": "ca70778c5a77caeb3f3a7646655525ad808e0a0501a50b80a05a5826cf070c22",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "b80b564ed9fc659b714c7b91db7740f2c54be870e11ee9dab8390ace1cfdf300",
+      "author_salt_id": "779159a9bd055dffa14597e6502db4fc268d5dd302a833eaf7c24ac43c40a912",
+      "descriptor_hash": null,
+      "evidence_hash": null,
+      "leaf_hash_v3": "1956e6602cbb835ba24576529a4d137a8d8db477c7399cc3c439ee1e6a5775e1"
+    },
+    {
+      "node_id": "00000000-0000-4000-8000-000000000002",
+      "node_type": "segment",
+      "schema_version": "1.0.0",
+      "sequence_index": 2,
+      "content_hash": "281e3ca5ac7adeb528142efc63603de6c8bec21fd257e5b7266efb35c3abfe73",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "39b6bed03218e176d055c721193fd97a8310a918db3e7cbe80cae3a7b76a047f",
+      "author_salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+      "descriptor_hash": null,
+      "evidence_hash": null,
+      "leaf_hash_v3": "0ffe1000b970357b2fd7090af2fd453bd9d594fa28f6d3f52135b36b2e233ac3"
+    },
+    {
+      "node_id": "00000000-0000-4000-8000-000000000003",
+      "node_type": "segment",
+      "schema_version": "1.0.0",
+      "sequence_index": 3,
+      "content_hash": "eeda263100b29e61a1a0e06503b82ecf3e04847644dd45848750a8b86cfc1464",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "b80b564ed9fc659b714c7b91db7740f2c54be870e11ee9dab8390ace1cfdf300",
+      "author_salt_id": "779159a9bd055dffa14597e6502db4fc268d5dd302a833eaf7c24ac43c40a912",
+      "descriptor_hash": "239133083538042a7e4c54e117aacffc02617f7257fed308e63c8747c9c7c7ca",
+      "evidence_hash": null,
+      "leaf_hash_v3": "bc45b9ad4de992a1a518d6c75000494d945909bef27202ac182ea25c3681dbc1"
+    },
+    {
+      "node_id": "00000000-0000-4000-8000-000000000004",
+      "node_type": "segment",
+      "schema_version": "1.0.0",
+      "sequence_index": 4,
+      "content_hash": "cbce4ff5e8c45c948a21c24ee91c92cb1f60eb6aa7a04c24a9170fc84cb05702",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "39b6bed03218e176d055c721193fd97a8310a918db3e7cbe80cae3a7b76a047f",
+      "author_salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+      "descriptor_hash": "109a9159914ce3aada0c6a06b99e07b3a2981204ea08fe0ce9f919620963dc6a",
+      "evidence_hash": null,
+      "leaf_hash_v3": "0a746476cacc2ca92eb16861d3529d6b2d31bf1224498b96076be09817c4d258"
+    },
+    {
+      "node_id": "00000000-0000-4000-8000-000000000005",
+      "node_type": "segment",
+      "schema_version": "1.0.0",
+      "sequence_index": 5,
+      "content_hash": "59c541fb54167330df88b2197aed9b76ea15c7e9e900ddab913154bda57bdcea",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "b80b564ed9fc659b714c7b91db7740f2c54be870e11ee9dab8390ace1cfdf300",
+      "author_salt_id": "779159a9bd055dffa14597e6502db4fc268d5dd302a833eaf7c24ac43c40a912",
+      "descriptor_hash": "bd49b03868f982377a9c4661c0a5568917d35dfe3360a0c58c7fce6e96bb0a84",
+      "evidence_hash": "7cbc89e1e75d56f119b124567c91ff8956d59830d6e26510a7d2519f7373fac4",
+      "leaf_hash_v3": "921b3690d97d087c7b48c431f5a7984c4b7ec831fff0d935648546822ed4647a"
+    },
+    {
+      "node_id": "00000000-0000-4000-8000-000000000006",
+      "node_type": "segment",
+      "schema_version": "1.0.0",
+      "sequence_index": 6,
+      "content_hash": "39745fce6a8339e908697078c16cfd9668cdfd436f464c6a75831dc510e06b23",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "39b6bed03218e176d055c721193fd97a8310a918db3e7cbe80cae3a7b76a047f",
+      "author_salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+      "descriptor_hash": "109a9159914ce3aada0c6a06b99e07b3a2981204ea08fe0ce9f919620963dc6a",
+      "evidence_hash": null,
+      "leaf_hash_v3": "da8a5c62fb9a8a9cadc53b3f4c834186488a40257ea84a7b5c8119dd8be90d9a"
+    },
+    {
+      "node_id": "00000000-0000-4000-8000-000000000501",
+      "node_type": "reasoner_statement",
+      "schema_version": "8.0.0",
+      "sequence_index": 9,
+      "content_hash": "e7fb4ab206653bda85e2c7bd58ecb3f7c505fb646a497968a22912ff40a41bbb",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "39b6bed03218e176d055c721193fd97a8310a918db3e7cbe80cae3a7b76a047f",
+      "author_salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+      "descriptor_hash": "109a9159914ce3aada0c6a06b99e07b3a2981204ea08fe0ce9f919620963dc6a",
+      "evidence_hash": null,
+      "leaf_hash_v3": "42347fd354fe07a833ef5c4406443599986d47891f7174383d1edda4a6a24793"
+    }
+  ],
+  "ephemeral_segments": [
+    {
+      "node_id": "00000000-0000-4000-8000-000000000510",
+      "node_type": "segment",
+      "schema_version": "8.0.0",
+      "sequence_index": 7,
+      "content_hash": "64e0033a157085ecc01bc7e53e9f6e032754676e57788f5b92bd147efbdc4a2f",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "bfb7bbfa0ed6b97fdb3b9e8a08e9883a0dbe0b56e9934418f328a213a7a84cbc",
+      "author_salt_id": null,
+      "descriptor_hash": "53c8f7caf2dd8c2ee3a7789710e2b927490add8da9e0b025af05f6f8f121b72f",
+      "evidence_hash": null,
+      "leaf_hash_v3": "9a68705cc6a34c55ed4fab40f642677601b6916c2302937300734ae4d57fdb89"
+    },
+    {
+      "node_id": "00000000-0000-4000-8000-000000000511",
+      "node_type": "segment",
+      "schema_version": "8.0.0",
+      "sequence_index": 8,
+      "content_hash": "64e0033a157085ecc01bc7e53e9f6e032754676e57788f5b92bd147efbdc4a2f",
+      "parent_node_id": "550e8400-e29b-41d4-a716-446655440000",
+      "author_commitment": "39b6bed03218e176d055c721193fd97a8310a918db3e7cbe80cae3a7b76a047f",
+      "author_salt_id": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+      "descriptor_hash": "109a9159914ce3aada0c6a06b99e07b3a2981204ea08fe0ce9f919620963dc6a",
+      "evidence_hash": null,
+      "leaf_hash_v3": "ec46d79e4d5c7599e32c167f96eacf0fbbe8ff4d778e1c437d09dc7913c7108e"
+    }
+  ],
+  "signals": [
+    "854926724cdda7832666b640fe92f340fc955dcc7374ccf35313bf40bc4e2336",
+    "29f91bc68ba3dfc98e6d6e257a659428af383748d7856e8ab949a7ede3623b70",
+    "3e14c60e262482c9961c603b04df46aca3d01cffd5e66f6b8999d63317728efa",
+    "6ac721abae8b1334464a88e731bf66ab4f9d80cf7159931568680168bd0d2695",
+    "3500a5b454b60626b1b097acbde35e842069829887eb725a334b4e385c2ce5a7"
+  ],
+  "structural_members": [
+    "7e1932175f7ef510116f76aa22b68f152f7ed172d82783ec2fb341e13887de76",
+    "b675296dd759538d145d54cd81850ddab7c25d99ac56995e56ce4376b4432c22",
+    "f3af418f4004fb1297f39689b1090a0b66887c27381b2ca42496c274ac9793ea",
+    "0c54f19e565539f6e4116c82b2c3ac7c4d61b5ef7da6305af6b04709a6844408",
+    "e94c66210fb7464521ee25717110e534af07a0ea10bed7657e68f08c8cb36421",
+    "2c891a7ae57842ff819f8bd963c26454194d9f6338116746a13d93a3af457166",
+    "d077b174d554cf1d30bd3d032f8448bd647636eb0b6a95d74503d8e100c8687c"
+  ],
+  "context_entry_hashes": [
+    "b08d864e0d6d41321cecbd90483ee1396ece80368f72ca496f772dfd04f85663",
+    "a4dabb6716c72fc11c6e2a3cc2569c67c807c7b4c2aa882fb0dfb7ac4ef3f885",
+    "4f45678a1893131e24d4afddd1350fbfcc7ce3f7cb5fe4ec893c76e58ff92704",
+    "e88d185230ffbe206d333f59f4156fb7337b5ced90083e9b704727c73dea0397",
+    "956432ad9964673fced63541a9e1e6c3bf864ac5452a3d9f393bf60c6b8a5572",
+    "0dbaaff8a22a5d772c49350bb94fc6fa825a635660fb128c2420bdff070d4cc3",
+    "eb174452baa2d2eb6ba47329dec7af36150cc07c669cd3fc92c5cb696102a643"
+  ],
+  "seal_v4": {
+    "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+    "spine_root": "43ef3bc9c983b8236698efb80e20fc9e895d4a2aca285ae72cf19f552babd8e0",
+    "signal_manifest_hash": "70dbc8e8f2e87b63e49187979b14ad56ba11219b42be132015c23dcad36acb43",
+    "structural_manifest_hash": "0a4b777227b87ee0d6c8efd5b2e9a5fc05c02e61d677f2460f868ab06779b537",
+    "exclusion_hash": "3112e55f96859106d64628c88fb0fb03e3abf15cbc2323879f0e61c40caa82c1",
+    "context_manifest_hash": "94e7681209cb0315427622aee9b22abf832e5e35ba653cf7e692faa413e75df7",
+    "capture_posture": "declared_only",
+    "context_entry_count": 7,
+    "episode_root_hash": "bcc8ca0f3c3b0a8705ae894402fdddcf49e40540e7a072dd38e579f516a6c41e",
+    "leaf_count": 8,
+    "spine_algorithm_version": 4,
+    "ordering_version": 2,
+    "hash_version": 3
+  },
+  "older_codicils": [
+    {
+      "codicil_id": "00000000-0000-4000-8000-000000000601",
+      "content_hash": "0bc27e3b5666a1eb090435346cf28b4cf7d8484a567f266977d592fa91e7916e",
+      "created_at": "2027-01-01T00:00:00.123000+00:00"
+    },
+    {
+      "codicil_id": "00000000-0000-4000-8000-000000000600",
+      "content_hash": "e7bc1b6537e0b823dd26c76ac681cffe54ab972f8d032658e99241f7f3c37e01",
+      "created_at": "2027-01-01T00:00:00.123000+00:00"
+    }
+  ],
+  "adoption_record_hash": "b80f71fd441a5f4451ee9163e13b242c1a57a4cf985b0fa4e7e14f463c3ed766",
+  "tombstones": {
+    "author": {
+      "tombstone_id": "00000000-0000-4000-8000-000000000700",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target_kind": "author",
+      "entry_id": null,
+      "target_hash": "554bc01278347ef3a32729b1287f3ac6624ea24c72a0bb3cd968864990b0ed7d",
+      "segment_ids": [
+        "00000000-0000-4000-8000-000000000000",
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000004",
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000501",
+        "00000000-0000-4000-8000-000000000511"
+      ],
+      "erased_at": "2027-01-01T00:02:00.123000Z",
+      "erasure_authority": "GDPR-Art17",
+      "erasure_request_id": "dsr-2027-0001",
+      "erased_by_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "erased_by_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "tombstone_hash": "856167485b5b33b1eb43dc916d100a4914c939b0505139847b2efdef60dfc4da"
+    },
+    "author_sealed_before_8_0_0": {
+      "tombstone_id": "00000000-0000-4000-8000-000000000701",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target_kind": "author",
+      "entry_id": null,
+      "target_hash": null,
+      "segment_ids": [
+        "00000000-0000-4000-8000-000000000000",
+        "00000000-0000-4000-8000-000000000002"
+      ],
+      "erased_at": "2027-01-01T00:02:00.123000Z",
+      "erasure_authority": "GDPR-Art17",
+      "erasure_request_id": "dsr-2027-0001",
+      "erased_by_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "erased_by_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "tombstone_hash": "444351aaed25e49d7a5afdbfa9b9301a1237c7f1897d8aca61b60cce3f79348d"
+    },
+    "context_entry": {
+      "tombstone_id": "00000000-0000-4000-8000-000000000702",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target_kind": "context_entry",
+      "entry_id": "00000000-0000-4000-8000-000000000202",
+      "target_hash": "4f45678a1893131e24d4afddd1350fbfcc7ce3f7cb5fe4ec893c76e58ff92704",
+      "segment_ids": [],
+      "erased_at": "2027-01-01T00:02:00.123000Z",
+      "erasure_authority": "GDPR-Art17",
+      "erasure_request_id": "dsr-2027-0001",
+      "erased_by_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "erased_by_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "tombstone_hash": "4db8bc1dac442868d6997cefc983bac525cffcbb9290d0dea892f2af13a047d3"
+    },
+    "component": {
+      "tombstone_id": "00000000-0000-4000-8000-000000000703",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target_kind": "component",
+      "entry_id": null,
+      "target_hash": "97ad09f02d108583f78dfff3905948f6ad84d8e575cff92838d4f7c6021cb543",
+      "segment_ids": [],
+      "erased_at": "2027-01-01T00:02:00.123000Z",
+      "erasure_authority": "GDPR-Art17",
+      "erasure_request_id": "dsr-2027-0001",
+      "erased_by_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "erased_by_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "tombstone_hash": "2cfce08a8248e8f02c5862dfdb35260c593b22c0e5a6ac0e74d1ddcd8fe0dfe7"
+    },
+    "segment_content": {
+      "tombstone_id": "00000000-0000-4000-8000-000000000704",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target_kind": "segment_content",
+      "entry_id": null,
+      "target_hash": "aa6c290f56f0f7eb3a8da563ae72efc5d10cc89b88a3112c612d8e3825e20aad",
+      "segment_ids": [
+        "00000000-0000-4000-8000-000000000000"
+      ],
+      "erased_at": "2027-01-01T00:02:00.123000Z",
+      "erasure_authority": "GDPR-Art17",
+      "erasure_request_id": "dsr-2027-0001",
+      "erased_by_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "erased_by_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "tombstone_hash": "0e7ed5bd513bd19415fcbd75c4323c4016368f9846688392d9ebd84f529f9bbf"
+    }
+  },
+  "codicil_chain": [
+    {
+      "codicil_id": "00000000-0000-4000-8000-000000000801",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "codicil_sequence": 1,
+      "prior_codicil_hash": null,
+      "episode_root_hash": "bcc8ca0f3c3b0a8705ae894402fdddcf49e40540e7a072dd38e579f516a6c41e",
+      "content_kind": "adoption",
+      "record_hash": "b80f71fd441a5f4451ee9163e13b242c1a57a4cf985b0fa4e7e14f463c3ed766",
+      "author_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "author_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "created_at": "2027-01-01T00:01:00.123000Z",
+      "schema_version": "8.0.0",
+      "codicil_hash": "87efa2af968b2a42bef7d406f02d0f07a02e7cb05a527ee37a8a6139bcac7e7d"
+    },
+    {
+      "codicil_id": "00000000-0000-4000-8000-000000000802",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "codicil_sequence": 2,
+      "prior_codicil_hash": "87efa2af968b2a42bef7d406f02d0f07a02e7cb05a527ee37a8a6139bcac7e7d",
+      "episode_root_hash": "bcc8ca0f3c3b0a8705ae894402fdddcf49e40540e7a072dd38e579f516a6c41e",
+      "content_kind": "erasure_tombstone",
+      "record_hash": "856167485b5b33b1eb43dc916d100a4914c939b0505139847b2efdef60dfc4da",
+      "author_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "author_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "created_at": "2027-01-01T00:02:00.123000Z",
+      "schema_version": "8.0.0",
+      "codicil_hash": "9617875920e28e84cbee3e3aa26f241219b99b9f12cd7f5bd289b02eea16bf5b"
+    },
+    {
+      "codicil_id": "00000000-0000-4000-8000-000000000803",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "codicil_sequence": 3,
+      "prior_codicil_hash": "9617875920e28e84cbee3e3aa26f241219b99b9f12cd7f5bd289b02eea16bf5b",
+      "episode_root_hash": "bcc8ca0f3c3b0a8705ae894402fdddcf49e40540e7a072dd38e579f516a6c41e",
+      "content_kind": "reasoner_statement",
+      "record_hash": "e7fb4ab206653bda85e2c7bd58ecb3f7c505fb646a497968a22912ff40a41bbb",
+      "author_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "author_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "created_at": "2027-01-01T00:03:00.123000Z",
+      "schema_version": "8.0.0",
+      "codicil_hash": "3c906ea7ff035f72d22dffc65a5abd4c4f12b9954bc1024152e77b1077662247"
+    },
+    {
+      "codicil_id": "00000000-0000-4000-8000-000000000804",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "codicil_sequence": 4,
+      "prior_codicil_hash": "3c906ea7ff035f72d22dffc65a5abd4c4f12b9954bc1024152e77b1077662247",
+      "episode_root_hash": "bcc8ca0f3c3b0a8705ae894402fdddcf49e40540e7a072dd38e579f516a6c41e",
+      "content_kind": "text",
+      "record_hash": "92df598b44d1b7bc754d63e57053b2382c5681579f8db577d4a4ef9cc84fe89b",
+      "author_commitment": "d6c3d4775a8c9736a2c0b84c1ffe9d0351ebbf165bf87dcf362d68cc51b4038e",
+      "author_salt_id": "bad1c5b71d781f7809c3bb8f0102e8855d6d324fa65930cd5cedb7aa23c56d20",
+      "created_at": "2027-01-01T00:04:00.123000Z",
+      "schema_version": "8.0.0",
+      "codicil_hash": "71ebfecf2c5215947ac64b75cbe66ad8dcb2c1ca7c5e0fbd47f2754f274fdbe6"
+    }
+  ],
+  "structure_8_0_0": {
+    "branch_point": {
+      "branch_point_id": "00000000-0000-4000-8000-000000000901",
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "branch_id": "00000000-0000-4000-8000-000000000902",
+      "source_segment_id": "00000000-0000-4000-8000-000000000004",
+      "spine_merkle_snapshot": "685dcbcc1ce3ae82de09906ee2acdd468b69fa2c2f71d76d0910a3ec04207dd5",
+      "branch_type": "EXPLORATORY",
+      "declaration_type": "EXPLICIT",
+      "created_at": "2027-01-01T00:00:00.123000+00:00",
+      "parent_hash": null,
+      "spine_root_version": 4,
+      "member_hash": "59856194e819d587c2617b158852284e0dbb4e72ade52a029cdbbd419513c6a8"
+    },
+    "gate": {
+      "hitl_request_id": "req-9",
+      "gate_type": "APPROVAL_REQUIRED",
+      "requesting_agent": "agent-α",
+      "context_json": "{\"why\":\"é\"}",
+      "context_commitment": "56e292fb9777fd92d72b21657a884f8237ba51194472fb69bd8e8ae10992b06e",
+      "status": "TIMED_OUT",
+      "decision": "REJECTED",
+      "resolved_by": "system:timeout",
+      "rationale_commitment": null,
+      "hitl_event_id": "00000000-0000-4000-8000-000000000903",
+      "context_salt_hex": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+      "invoked_at": "2027-01-01T00:00:00.123000+00:00",
+      "resolved_at": "2027-01-01T01:00:00.123000+00:00",
+      "context_hash": "911e7cd9707914aedf07ca67d114e9ecba96d44c976d979269013a548dc54e8c",
+      "resolution_hash": "8bb1a182eb2e816e5c9b000bbe3d455097bc4d130cf729b33e9171107e19654f",
+      "member_hash": "861ce647ae5422b4d35f91f6065f4682fc6e95bf45749f40549b10d329293e1c"
+    },
+    "seal_v4": {
+      "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+      "spine_root": "43ef3bc9c983b8236698efb80e20fc9e895d4a2aca285ae72cf19f552babd8e0",
+      "signal_manifest_hash": "70dbc8e8f2e87b63e49187979b14ad56ba11219b42be132015c23dcad36acb43",
+      "structural_manifest_hash": "4e5e7d62b5edd40bf8f365365bbc05ce904ae103cd82687e9ce4fac349724825",
+      "exclusion_hash": "3112e55f96859106d64628c88fb0fb03e3abf15cbc2323879f0e61c40caa82c1",
+      "context_manifest_hash": "94e7681209cb0315427622aee9b22abf832e5e35ba653cf7e692faa413e75df7",
+      "capture_posture": "declared_only",
+      "context_entry_count": 7,
+      "episode_root_hash": "e76abfee9e58cba22a610eacb8ef691dde90cc4019c0ed3e9b23e80899f48e29",
+      "leaf_count": 8,
+      "spine_algorithm_version": 4,
+      "ordering_version": 2,
+      "hash_version": 3
+    }
+  },
+  "seal_versions": {
+    "cases": [
+      {
+        "case": "nothing in the way",
+        "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+        "older_segments_without_author": [],
+        "uncommittable_nodes": [],
+        "seal_version": 4,
+        "reasons": [],
+        "takes_a_new_segment": true
+      },
+      {
+        "case": "an older Segment has no author",
+        "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+        "older_segments_without_author": [
+          "00000000-0000-4000-8000-000000000000"
+        ],
+        "uncommittable_nodes": [],
+        "seal_version": 3,
+        "reasons": [
+          {
+            "reason": "segment_without_author",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000000"
+            ]
+          }
+        ],
+        "takes_a_new_segment": false
+      },
+      {
+        "case": "a structural node cannot be committed",
+        "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+        "older_segments_without_author": [],
+        "uncommittable_nodes": [
+          "00000000-0000-4000-8000-000000000910"
+        ],
+        "seal_version": 1,
+        "reasons": [
+          {
+            "reason": "structural_node_not_committable",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000910"
+            ]
+          }
+        ],
+        "takes_a_new_segment": false
+      },
+      {
+        "case": "the identifier is not a UUID",
+        "episode_id": "episode-7",
+        "older_segments_without_author": [],
+        "uncommittable_nodes": [],
+        "seal_version": 1,
+        "reasons": [
+          {
+            "reason": "episode_id_not_uuid",
+            "subjects": [
+              "episode-7"
+            ]
+          }
+        ],
+        "takes_a_new_segment": false
+      },
+      {
+        "case": "two rows apply",
+        "episode_id": "550e8400-e29b-41d4-a716-446655440000",
+        "older_segments_without_author": [
+          "00000000-0000-4000-8000-000000000000"
+        ],
+        "uncommittable_nodes": [
+          "00000000-0000-4000-8000-000000000910"
+        ],
+        "seal_version": 1,
+        "reasons": [
+          {
+            "reason": "structural_node_not_committable",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000910"
+            ]
+          },
+          {
+            "reason": "segment_without_author",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000000"
+            ]
+          }
+        ],
+        "takes_a_new_segment": false
+      }
+    ],
+    "checks": [
+      {
+        "sealed_under": 4,
+        "recorded_reasons": [],
+        "older_segments_without_author": [],
+        "uncommittable_nodes": [],
+        "report": "justified"
+      },
+      {
+        "sealed_under": 3,
+        "recorded_reasons": [
+          {
+            "reason": "segment_without_author",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000000"
+            ]
+          }
+        ],
+        "older_segments_without_author": [
+          "00000000-0000-4000-8000-000000000000"
+        ],
+        "uncommittable_nodes": [],
+        "report": "justified"
+      },
+      {
+        "sealed_under": 3,
+        "recorded_reasons": [],
+        "older_segments_without_author": [
+          "00000000-0000-4000-8000-000000000000"
+        ],
+        "uncommittable_nodes": [],
+        "report": "unjustified"
+      },
+      {
+        "sealed_under": 1,
+        "recorded_reasons": [],
+        "older_segments_without_author": [],
+        "uncommittable_nodes": [],
+        "report": "unjustified"
+      },
+      {
+        "sealed_under": 3,
+        "recorded_reasons": [
+          {
+            "reason": "segment_without_author",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000000"
+            ]
+          }
+        ],
+        "older_segments_without_author": [],
+        "uncommittable_nodes": [],
+        "report": "unjustified"
+      },
+      {
+        "sealed_under": 1,
+        "recorded_reasons": [
+          {
+            "reason": "structural_node_not_committable",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000910"
+            ]
+          }
+        ],
+        "older_segments_without_author": [],
+        "uncommittable_nodes": [
+          "00000000-0000-4000-8000-000000000910"
+        ],
+        "report": "justified"
+      },
+      {
+        "sealed_under": 1,
+        "recorded_reasons": [
+          {
+            "reason": "structural_node_not_committable",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000910"
+            ]
+          },
+          {
+            "reason": "segment_without_author",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000000"
+            ]
+          }
+        ],
+        "older_segments_without_author": [
+          "00000000-0000-4000-8000-000000000000"
+        ],
+        "uncommittable_nodes": [
+          "00000000-0000-4000-8000-000000000910"
+        ],
+        "report": "justified"
+      },
+      {
+        "sealed_under": 1,
+        "recorded_reasons": [
+          {
+            "reason": "structural_node_not_committable",
+            "subjects": [
+              "00000000-0000-4000-8000-000000000910"
+            ]
+          }
+        ],
+        "older_segments_without_author": [
+          "00000000-0000-4000-8000-000000000000"
+        ],
+        "uncommittable_nodes": [
+          "00000000-0000-4000-8000-000000000910"
+        ],
+        "report": "unjustified"
+      }
+    ]
+  }
+}

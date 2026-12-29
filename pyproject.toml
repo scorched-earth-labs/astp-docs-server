@@ -1,6 +1,6 @@
 [project]
 name = "astp-docs-server"
-version = "0.1.2"
+version = "0.2.0"
 description = "Open documentation server for ASTP (AI State Tree Protocol) — MCP transport for coding agents + web-chat head, over the public protocol corpus"
 readme = "README.md"
 license = "Apache-2.0"
@@ -24,7 +24,7 @@ classifiers = [
 dependencies = [
     # The retrieval engine + shared tool logic. [embeddings] pulls numpy for
     # vector search, which every transport uses.
-    "astp-docs[embeddings]",
+    "astp-docs[embeddings]>=0.2.1",   # 0.2.1 indexes vector families such as L3 and G41
     "python-dotenv>=1.0.0",
 ]
 

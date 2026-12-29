@@ -1,16 +1,16 @@
 # Glossary of Terms
 
-**Version:** none of its own — versioned with [`SPEC.md`](./SPEC.md); reconciled with SPEC 6.0.0
+**Version:** none of its own — versioned with [`SPEC.md`](./SPEC.md); reconciled with SPEC 8.0.0
 **Status:** Current
 **Authors:** Scorched Earth Labs
-**Date:** 2026-09-22
+**Date:** 2026-12-29
 **Applies To:** `SPEC.md`, the `CONFORMANCE*.md` and `IMPLEMENTATION-*.md` documents, and the `astp` Python package
 
 ---
 
 A single-source definition for every term used normatively in `SPEC.md`, the companion documents, and the `astp` package. Definitions are grouped to follow the specification's own order; an alphabetical index sits at the bottom for lookup. Where this glossary and `SPEC.md` disagree, `SPEC.md` governs — and the disagreement is a documentation defect worth raising. A term used in code or in the specification that is not defined here is a gap worth raising too.
 
-**Currency.** Reconciled in full with SPEC 5.1.0 on 2026-09-19: the 5.0.0 constructions (canonical field encoding, `hash_version` 2, `spine_algorithm_version` 2, the structural manifest, the version-2 audit record, witness and anchor commitments), the 5.1.0 adapter failure contract, and every term the 3.x and 4.x lines introduced — cross-episode linking and grouping (§20), the Layer 3 Workflow & Execution DAG (§21), departure forks and orphan recovery, ledgered operations, attachments and codicils. Retained 4.x constructions are defined as what they are: the definitions of the versions that produced existing seals.
+**Currency.** Reconciled in full with SPEC 5.1.0 on 2026-09-19: the 5.0.0 constructions (canonical field encoding, `hash_version` 2, `spine_algorithm_version` 2, the structural manifest, the version-2 audit record, witness and anchor commitments), the 5.1.0 adapter failure contract, and every term the 3.x and 4.x lines introduced — cross-episode linking and grouping (§20), the Layer 3 Workflow & Execution DAG (§21), departure forks and orphan recovery, ledgered operations, attachments and codicils. The 8.0.0 terms are in §19, and the entries they change were revised with them. Retained 4.x constructions are defined as what they are: the definitions of the versions that produced existing seals.
 
 ---
 
@@ -85,7 +85,7 @@ One turn of a consultation, immutable once written, ordered by `sequence_index`,
 
 ### HITLEventNode
 
-A **human-in-the-loop decision gate** as a first-class node. Two-phase lifecycle: `INVOKED` (gate raised; context captured) → one of three terminal states — `RESOLVED` (a human decided here), `TIMED_OUT` (window expired; treated as rejection) or `ESCALATED` (the decision was passed up; this gate is concluded and any further deliberation is a *new* gate that references it). `ESCALATED` and `RESOLVED` MUST stay distinguishable. Its `node_hash` binds the invocation context to the human decision (a *causal anchor*); a gate still `INVOKED` blocks crystallization (G-18, `PENDING_HITL`). Under 5.0.0 a concluded HITL event is a *Structural Manifest* member. SPEC §4.6.
+A **human-in-the-loop decision gate** as a first-class node. Two-phase lifecycle: `INVOKED` (gate raised; context captured) → one of three terminal states — `RESOLVED` (a human decided here), `TIMED_OUT` (window expired; treated as rejection) or `ESCALATED` (the decision was passed up; this gate is concluded and any further deliberation is a *new* gate that references it). `ESCALATED` and `RESOLVED` MUST stay distinguishable. Its `node_hash` binds the invocation context to the human decision (a *causal anchor*); a gate still `INVOKED` blocks crystallization (G-18, `PENDING_HITL`). From 5.0.0 a concluded HITL event is a *Structural Manifest* member. For a gate raised under 8.0.0 the member hash also commits its signatures, and its context and rationale can be erased. SPEC §4.6.
 
 ### AttachmentNode
 
@@ -97,7 +97,7 @@ The **record of a crystallization** — a point-in-time integrity snapshot, stru
 
 ### Closure Record and Codicil
 
-A **closure record** is written when an Episode closes (`EPISODE_CLOSE`), carrying the summary and carried-forward items. A **codicil** (`CODICIL_APPEND`) is the one sanctioned post-closure append: content admitted after `CLOSED` through its own path, never through the ordinary Segment write. SPEC §4.4.1, §12.4.1, G-1.
+A **closure record** is written when an Episode closes (`EPISODE_CLOSE`), carrying the summary and carried-forward items. A **codicil** (`CODICIL_APPEND`) is the one sanctioned post-closure append, and from 8.0.0 a member of the Episode's *Codicil Chain*: content admitted after `CLOSED` through its own path, never through the ordinary Segment write. SPEC §4.4.1, §12.4.1, G-1.
 
 ---
 
@@ -117,7 +117,7 @@ Pointer to the full content in durable storage (implementation-defined locator).
 
 ### `leaf_hash`
 
-The position-binding leaf hash: `SHA3-256("LEAF_HASH:v2:" ‖ UUID(node_id) ‖ STRING(node_type) ‖ STRING(schema_version) ‖ UINT(sequence_index) ‖ HASH(content_hash) ‖ UUID|NULL(parent_node_id))` under the *Canonical Field Encoding* (`hash_version` 2). Computed once at creation, never recomputed; `tree_leaf_index` is excluded (*Dual Index*). Under `spine_algorithm_version` 2 it is the spine's leaf input, so the spine root binds identity, type, schema, position, content and parent. A pre-5.0.0 Segment's version-2 leaf hash is computed at seal time **from its stored fields**, never from a stored version-1 leaf hash. `hash_version` 1 (4.x) also bound `sealed_at` and encoded an absent parent as sixteen zero bytes; it is retained as the definition of that version. SPEC §5.2; `compute_leaf_hash_v2`.
+The position-binding leaf hash. For a Segment under 8.0.0 it is `hash_version` 3: the version 2 fields, then the *Author Commitment*, its *Salt Identifier*, the *Reasoner Descriptor* hash and the *Execution Evidence* hash. Version 2, still used by every other node type, is: `SHA3-256("LEAF_HASH:v2:" ‖ UUID(node_id) ‖ STRING(node_type) ‖ STRING(schema_version) ‖ UINT(sequence_index) ‖ HASH(content_hash) ‖ UUID|NULL(parent_node_id))` under the *Canonical Field Encoding* (`hash_version` 2). Computed once at creation, never recomputed; `tree_leaf_index` is excluded (*Dual Index*). From `spine_algorithm_version` 2 it is the spine's leaf input, so the spine root binds identity, type, schema, position, content and parent. A pre-5.0.0 Segment's version-2 leaf hash is computed at seal time **from its stored fields**, never from a stored version-1 leaf hash. `hash_version` 1 (4.x) also bound `sealed_at` and encoded an absent parent as sixteen zero bytes; it is retained as the definition of that version. SPEC §5.2; `compute_leaf_hash_v2`.
 
 ### Canonical Field Encoding
 
@@ -175,7 +175,7 @@ The Merkle tree over an Episode's *Spine Leaf Set*, whose root is what a seal re
 
 ### Spine Leaf Set
 
-**What is, and is not, a leaf of an Episode's spine.** Exactly the Episode's non-ephemeral Segments, ordered by `sequence_index`; under `spine_algorithm_version` 2 the leaf input is each Segment's `hash_version` 2 *`leaf_hash`*. Signals are not leaves (*Signal Manifest*); `EPHEMERAL` Segments are not leaves (*Exclusion Set*); structural nodes are not leaves (*Structural Manifest*); there is no Episode-identifier leaf. `sequence_index` is the only ordering key and is unique per Episode, so the order is total. Under versions 0 and 1 the leaf inputs were the Segments' bare content hashes as hex text, version 1 preceded by `SHA3-256(episode_id)`. SPEC §5.6; `compute_spine_root_sav2` (2), `compute_spine_root_v2` / `reproduce_spine_root` (0, 1).
+**What is, and is not, a leaf of an Episode's spine.** Exactly the Episode's non-ephemeral Segments, ordered by `sequence_index`; the leaf input is each Segment's *`leaf_hash`*, `hash_version` 3 under `spine_algorithm_version` 4 and `hash_version` 2 under 2 and 3. Signals are not leaves (*Signal Manifest*); `EPHEMERAL` Segments are not leaves (*Exclusion Set*); structural nodes are not leaves (*Structural Manifest*); there is no Episode-identifier leaf. `sequence_index` is the only ordering key and is unique per Episode, so the order is total. Under versions 0 and 1 the leaf inputs were the Segments' bare content hashes as hex text, version 1 preceded by `SHA3-256(episode_id)`. SPEC §5.6; `compute_spine_root_sav2` (2), `compute_spine_root_v2` / `reproduce_spine_root` (0, 1).
 
 ### Merkle Tree / Merkle Root
 
@@ -191,7 +191,7 @@ The order-independent commitment to an Episode's SPINE-placed Signals: the *set 
 
 ### Exclusion Set
 
-The commitment to what was deliberately left out of the spine — the content hashes of `EPHEMERAL` Segments — so the omission is itself verifiable. Same set construction under `EXCLUSION:v2:`. SPEC §5.7.
+The commitment to what was deliberately left out of the spine — the `EPHEMERAL` Segments — so the omission is itself verifiable. Under `spine_algorithm_version` 4 its members are leaf hashes (`EXCLUSION:v3:`), and before that content hashes (`EXCLUSION:v2:`). SPEC §5.7.
 
 ### Structural Manifest
 
@@ -203,11 +203,11 @@ The order-independent commitment to an Episode's branch, fork, merge and termina
 
 ### Episode Root
 
-**The integrity commitment of a sealed Episode.** Version 2: `SHA3-256("EPISODE_ROOT:v2:" ‖ UUID(episode_id) ‖ spine_root ‖ signal_manifest_hash ‖ structural_manifest_hash ‖ exclusion_hash)` — it binds the Episode's identifier directly and admits no string identifier. Version 1 (under `spine_algorithm_version` 0 and 1): `SHA3-256("NODE:" ‖ spine_root ‖ signal_manifest_hash ‖ exclusion_hash)`, retained. Recorded as `episode_root_hash` on the Episode. SPEC §5.7, §5.7.2; `compute_episode_root_hash_v2`, `reproduce_episode_root`.
+**The integrity commitment of a sealed Episode.** Version 3 (`spine_algorithm_version` 3 and 4): the version 2 fields, then the *Context Manifest*, under `EPISODE_ROOT:v3:`. Version 2: `SHA3-256("EPISODE_ROOT:v2:" ‖ UUID(episode_id) ‖ spine_root ‖ signal_manifest_hash ‖ structural_manifest_hash ‖ exclusion_hash)` — it binds the Episode's identifier directly and admits no string identifier. Version 1 (under `spine_algorithm_version` 0 and 1): `SHA3-256("NODE:" ‖ spine_root ‖ signal_manifest_hash ‖ exclusion_hash)`, retained. Recorded as `episode_root_hash` on the Episode. SPEC §5.7, §5.7.2; `compute_episode_root_hash_v2`, `reproduce_episode_root`.
 
 ### Version Identifiers (`hash_version`, `spine_algorithm_version`, `ordering_version`)
 
-**Which construction produced a record's hashes.** `hash_version` (1, 2) on every `CognitiveNode`; `spine_algorithm_version` (0, 1, 2) and `ordering_version` (1, 2) on the `CrystallizationDelta`. **`spine_algorithm_version` 2 selects the entire seal construction** — leaf hash, tree, encoding, sets and Episode root — read it as *seal construction version*; there is deliberately no separate Episode-root identifier. Diagnostic metadata outside every preimage: a verifier reads them to pick the reproduction function and refuses values it does not know; altering them cannot make a tampered root verify. Absent means pre-4.3.0. A runtime stamps them from the seal it computed (`SealV2`), never from a module constant. SPEC §5.8.
+**Which construction produced a record's hashes.** `hash_version` (1, 2, 3) on every `CognitiveNode`; `spine_algorithm_version` (0 to 4) and `ordering_version` (1, 2) on the `CrystallizationDelta`. **From 2 on, `spine_algorithm_version` selects the entire seal construction** — leaf hash, tree, encoding, sets and Episode root — read it as *seal construction version*; there is deliberately no separate Episode-root identifier. Diagnostic metadata outside every preimage: a verifier reads them to pick the reproduction function and refuses values it does not know; altering them cannot make a tampered root verify. Absent means pre-4.3.0. A runtime stamps them from the seal it computed (`SealV2`), never from a module constant. SPEC §5.8.
 
 ### Seal
 
@@ -291,7 +291,7 @@ A coordination protocol for multi-store writes that guarantees ordering and reco
 
 ### Ledgered Operation
 
-An operation named in the closed **operation register** (SPEC §12.4.1): `EPISODE_CREATE`, `SEGMENT_COMMIT`, `SIGNAL_COMMIT`, `EPISODE_SEAL`, `MANIFEST_FINALIZE`, `CRYSTALLIZATION`, `EPISODE_ARCHIVE`, `EPISODE_CLOSE`, `CODICIL_APPEND`, `ATTACHMENT_COMMIT`, `CONSULTATION_COMMIT` (**Tier 1** — coordinated writes to more than one store; the entry is a recovery instrument) and `BRANCH_CREATE`, `BRANCH_ABANDON`, `FORK_CREATE`, `FORK_RESOLVE`, `DEPARTURE_FORK_CREATE`, `MERGE_EXECUTE`, `ASIDE_OPEN`, `ASIDE_CLOSE`, `SOLILOQUY_INIT`, `SOLILOQUY_CONCLUDE` (**Tier 2** — a single authoritative write; the entry is a provenance breadcrumb). G-37 and G-38 govern the form of an entry; **G-39** requires that an implementation performing a registered operation record it — and surface, rather than absorb, a ledger it cannot write. A `COMPLETE` entry is never written for a write that did not happen. Entry states: `PENDING`, `COMPLETE`, `FAILED`, `REPLAYING`.
+An operation named in the closed **operation register** (SPEC §12.4.1): `EPISODE_CREATE`, `SEGMENT_COMMIT`, `SIGNAL_COMMIT`, `EPISODE_SEAL`, `MANIFEST_FINALIZE`, `CRYSTALLIZATION`, `EPISODE_ARCHIVE`, `EPISODE_CLOSE`, `CODICIL_APPEND`, `CONTENT_ERASE`, `ATTACHMENT_COMMIT`, `CONTEXT_COMMIT`, `CONSULTATION_COMMIT` (**Tier 1** — coordinated writes to more than one store; the entry is a recovery instrument) and `BRANCH_CREATE`, `BRANCH_ABANDON`, `FORK_CREATE`, `FORK_RESOLVE`, `DEPARTURE_FORK_CREATE`, `MERGE_EXECUTE`, `ASIDE_OPEN`, `ASIDE_CLOSE`, `SOLILOQUY_INIT`, `SOLILOQUY_CONCLUDE` (**Tier 2** — a single authoritative write; the entry is a provenance breadcrumb). G-37 and G-38 govern the form of an entry; **G-39** requires that an implementation performing a registered operation record it — and surface, rather than absorb, a ledger it cannot write. A `COMPLETE` entry is never written for a write that did not happen. Entry states: `PENDING`, `REPLAYING`, `COMPLETE`, `FAILED` and, from 8.0.0, `NOT_PERFORMED` (it was attempted and did not happen). SPEC §12.5–§12.9.
 
 ---
 
@@ -382,7 +382,7 @@ The protocol's normative rules, numbered `G-N`, each with a specific failure mod
 | G-40 | Sealed requires a record; a late seal is ordinary; Episode identifiers are UUIDs at creation, the boundary closing only after any legacy Episode is sealed under version 1. |
 | G-41 | A version 3 seal carries a *Capture Posture*; an entry whose write did not complete blocks the seal. |
 | G-42 | Low-entropy personal data is committed under the *Salted Commitment*. |
-| G-43 | Erasure is content-plane: it destroys content and salt, appends an *Erasure Tombstone*, and moves no sealed value. |
+| G-43 | Erasure is content-plane: it destroys the salt and then the content, is always finished once started, appends an *Erasure Tombstone*, and moves no sealed value. |
 
 ### Reparenting Prohibition
 
@@ -394,15 +394,15 @@ The invariant G-2 enforces: a node's position in the graph is immutable, so an a
 
 ### Key Hierarchy
 
-Root key material → workspace key → node key → seal key, derived by HKDF-SHA3-256; `node_type` is in the node-key derivation context (G-16), so keys for `"episode"` and `"signal"` differ even with identical identifiers. Key versions are monotonic (G-15). Node keys sign only; encryption is outside the protocol. SPEC §16.2; `astp.protocol.keys`.
+Root key material → workspace key → node key → seal key, derived by HKDF-SHA3-256; `node_type` is in the node-key derivation context (G-16), so keys for `"episode"` and `"signal"` differ even with identical identifiers. Derivation version 3 also includes the *Signature Scheme*. Key versions are monotonic (G-15). Node keys sign only; encryption is outside the protocol. SPEC §16.2; `astp.protocol.keys`.
 
 ### Witness Record
 
-A claim by one party about what it saw: **this witness** saw **this root** for **this node** at **this time**, in **this role**. The commitment (`WITNESS_COMMITMENT:v2:`) binds all five — the witness, the node, the *Outermost Sealed Commitment* with its version, position, time and role; the signature is Ed25519 over the 32 raw bytes of the commitment, carried with the public key and its SHA3-256 fingerprint. `ed25519` is the one registered scheme (an extensible registry with one entry). Whether the key belongs to the named witness is the workspace key registry's question, outside the preimage. See *Witness Validity*. SPEC §16.4.
+A claim by one party about what it saw: **this witness** saw **this root** for **this node** at **this time**, in **this role**. The commitment (`WITNESS_COMMITMENT:v2:`) binds all five — the witness, the node, the *Outermost Sealed Commitment* with its version, position, time and role; the signature is over the 32 raw bytes of the commitment, under a registered *Signature Scheme*, carried with the public key and its SHA3-256 fingerprint. Whether the key belongs to the named witness is the workspace key registry's question, outside the preimage. See *Witness Validity*. SPEC §16.4.
 
 ### Witness Validity
 
-When a witness record counts (G-12): its commitment recomputes; its fingerprint is the SHA3-256 of its key; its signature verifies under that key over the raw commitment; and the witness is not the node's author — a self-witness is not an attestation. A record failing any condition is recorded but never valid. The threshold (G-11) counts valid records as a maximum matching between distinct names and distinct keys — A/k₁, A/k₂, B/k₁ admit two, and a greedy pass would say one. 4.x bound neither the witness nor the time and accepted empty signatures; both are closed. SPEC §16.4, G-11, G-12; `astp.protocol.witness_v2`.
+When a witness record counts (G-12): its commitment recomputes; its fingerprint is the SHA3-256 of its key; its signature verifies under that key over the raw commitment; and the witness is not the node's author — a self-witness is not an attestation. A record failing any condition is recorded but never valid. The threshold (G-11) counts valid records as a maximum matching between distinct names and distinct keys — A/k₁, A/k₂, B/k₁ admit two, and a greedy pass would say one. For a node sealed under 8.0.0 only records with a post-quantum scheme are counted. 4.x bound neither the witness nor the time and accepted empty signatures; both are closed. SPEC §16.4, G-11, G-12; `astp.protocol.witness_v2`.
 
 ### Anchor Commitment / Anchor Receipt
 
@@ -502,7 +502,7 @@ An exported file with which a third party verifies a sealed Episode — an *Epis
 
 ### Episode of Record
 
-The ASTP Episode, opened and sealed by the maintainers, in which a MAJOR change — or a version of a normative companion document that carries its own version, such as `PROTOCOL-CONFORMANCE.md` or `PATENTS.md`, or `SPEC.md` as a whole document at a version it already carries — is deliberated and ratified: the protocol recording its own amendment. The specification text is the human-readable result; the Episode is the anchor. It cites what it ratifies by **content digest** (the bytes survive a history rewrite; a commit hash does not). 4.0.0: `458fb62b-faee-4e42-9f92-c63187c1b59a`; 5.0.0: `ce3f569c-9cdc-4a3d-913a-b9d8573d9a28` ([`docs/RATIFICATION-5.0.0.md`](./docs/RATIFICATION-5.0.0.md)); 6.0.0: `80e5a2dd-3d9f-45d0-abfb-6489c8caf1b8` ([`docs/RATIFICATION-6.0.0.md`](./docs/RATIFICATION-6.0.0.md)); `PROTOCOL-CONFORMANCE.md` 1.0.0: `19d4390f-ac46-4840-bc9a-f419c6626fb4` ([`docs/RATIFICATION-PROTOCOL-CONFORMANCE-1.0.0.md`](./docs/RATIFICATION-PROTOCOL-CONFORMANCE-1.0.0.md)); `SPEC.md` 6.0.2 (whole document) and `PROTOCOL-CONFORMANCE.md` 1.0.1: `46490010-e8a7-4d79-8092-a1a82de3c93f` ([`docs/RATIFICATION-SPEC-6.0.2.md`](./docs/RATIFICATION-SPEC-6.0.2.md)); `PATENTS.md` 1.0.0: `df3434bd-6936-441c-a896-254149f2bd48` ([`docs/RATIFICATION-PATENTS-1.0.0.md`](./docs/RATIFICATION-PATENTS-1.0.0.md)); 7.0.0 (`SPEC.md` as a whole document), with `PROTOCOL-CONFORMANCE.md` 1.1.0 and `PATENTS.md` 1.1.0: `a2aa7ef2-8775-4ad7-964e-9678f712796b` ([`docs/RATIFICATION-7.0.0.md`](./docs/RATIFICATION-7.0.0.md)). `GOVERNANCE.md`, `VERSIONING.md`.
+The ASTP Episode, opened and sealed by the maintainers, in which a MAJOR change — or a version of a normative companion document that carries its own version, such as `PROTOCOL-CONFORMANCE.md` or `PATENTS.md`, or `SPEC.md` as a whole document at a version it already carries — is deliberated and ratified: the protocol recording its own amendment. The specification text is the human-readable result; the Episode is the anchor. It cites what it ratifies by **content digest** (the bytes survive a history rewrite; a commit hash does not). 4.0.0: `458fb62b-faee-4e42-9f92-c63187c1b59a`; 5.0.0: `ce3f569c-9cdc-4a3d-913a-b9d8573d9a28` ([`docs/RATIFICATION-5.0.0.md`](./docs/RATIFICATION-5.0.0.md)); 6.0.0: `80e5a2dd-3d9f-45d0-abfb-6489c8caf1b8` ([`docs/RATIFICATION-6.0.0.md`](./docs/RATIFICATION-6.0.0.md)); `PROTOCOL-CONFORMANCE.md` 1.0.0: `19d4390f-ac46-4840-bc9a-f419c6626fb4` ([`docs/RATIFICATION-PROTOCOL-CONFORMANCE-1.0.0.md`](./docs/RATIFICATION-PROTOCOL-CONFORMANCE-1.0.0.md)); `SPEC.md` 6.0.2 (whole document) and `PROTOCOL-CONFORMANCE.md` 1.0.1: `46490010-e8a7-4d79-8092-a1a82de3c93f` ([`docs/RATIFICATION-SPEC-6.0.2.md`](./docs/RATIFICATION-SPEC-6.0.2.md)); `PATENTS.md` 1.0.0: `df3434bd-6936-441c-a896-254149f2bd48` ([`docs/RATIFICATION-PATENTS-1.0.0.md`](./docs/RATIFICATION-PATENTS-1.0.0.md)); 7.0.0 (`SPEC.md` as a whole document), with `PROTOCOL-CONFORMANCE.md` 1.1.0 and `PATENTS.md` 1.1.0: `a2aa7ef2-8775-4ad7-964e-9678f712796b` ([`docs/RATIFICATION-7.0.0.md`](./docs/RATIFICATION-7.0.0.md)); 8.0.0 (`SPEC.md` as a whole document), with `PROTOCOL-CONFORMANCE.md` 1.2.0 and `PATENTS.md` 1.2.0: `26626abd-8932-4a29-b60b-281bcb99be57` ([`docs/RATIFICATION-8.0.0.md`](./docs/RATIFICATION-8.0.0.md)). `GOVERNANCE.md`, `VERSIONING.md`.
 
 ### Design Episode
 
@@ -550,21 +550,95 @@ A context entry whose provision was attempted and whose content was not captured
 The `CONTEXT_CONTENT_SALTED:v1:` construction (§4.8.3): a per-entry 32-byte CSPRNG salt, stored separately from the content, hashed with it. Required for low-entropy personal data (G-42); destroying the salt with the content leaves a commitment that confirms no guess.
 
 ### Erasure Tombstone
-The §12.4.1 codicil that witnesses the erasure of a context entry's content (`ErasureTombstone`, §4.9.3, `ERASURE_TOMBSTONE:v1:`). It binds the erased entry's unchanged hash; the erasure moves no sealed value (G-43).
+The record that witnesses an erasure (`ErasureTombstone`, §4.9.3, `ERASURE_TOMBSTONE:v2:`). It names what was erased by its hash and the eraser by a commitment. A Segment carries it while the Episode takes Segments, and a codicil afterwards. The erasure moves no sealed value (G-43). Version 1 witnesses context entries erased before 8.0.0.
 
 ### Content Plane / Integrity Plane
 Content lives behind `content_ref` and `salt_ref` (content plane). Hashes, entries, manifests and roots (integrity plane) never bind content, only its commitment. Right-to-delete acts on the content plane alone — *the seal proves history, not retention.*
 
+## 19. Author, Codicil Chain, Signatures and Layer 3 Shape (8.0.0)
+
+### Author Commitment
+The commitment in a Segment's `hash_version` 3 leaf to who wrote it (§4.10.2). Salted by default; destroying the salt erases the author and moves no hash.
+
+### Salt Identifier
+A hash that names a salt without revealing it (`salt_id`, §4.10.1). Two salted commitments are comparable only when theirs are equal.
+
+### Opaque Identifier
+The only way a record written under 8.0.0 may name a person: a value that neither identifies the person by itself nor is derived from one that does (§4.10.3).
+
+### Reasoner Descriptor
+The record of what the runtime declared about the reasoner behind a Segment or step: model, instructions, tools, parameters, weights, adapter (§4.10.4). It proves the declaration, not its truth.
+
+### Execution Evidence
+Evidence about one run, such as a hardware attestation, bound beside the descriptor (`evidence_hash`, §4.10.5). A verifier reports it as presented, never as verified.
+
+### Reasoner Statement
+A later claim about the reasoner behind earlier Segments (§4.10.6). It never changes how a descriptor is read.
+
+### Segment Excerpt
+One Segment's leaf fields, its descriptor and one inclusion proof, shared without the rest of the Episode (§9.2).
+
+### Codicil Chain
+The hash-chained sequence of codicils of one Episode (§4.11). Removing one from the middle breaks the chain; anchoring its head protects the end.
+
+### Adoption Record
+The first codicil of a chain whose Episode already held codicils from before 8.0.0. It lists them (§4.11.3).
+
+### Signature Scheme
+A registered way to sign a commitment: `ed25519`, `ml-dsa-65`, `slh-dsa-shake-192s` (§16.6).
+
+### Signature Renewal
+A codicil showing that signatures no sealed root commits existed before their scheme stopped being trusted (§16.7).
+
+### Provisional Window
+The declared period after which an unconcluded ledger entry becomes a recovery candidate (§12.8).
+
+### Gap Record
+A record of a period in which ledger entries may have been lost, so that a missing entry is not read as "did not happen" (§12.8).
+
+### Committed Field
+A Layer 3 field stored as a commitment, a salt identifier and a pointer, so its content can be erased (§21 §14).
+
+### Late Result
+A result that arrives after its step was recorded as `INTERRUPTED`. It is a new step that names the first, and the two are one call (§21 §18).
+
+### Seal Version
+The version an Episode seals under: 4, or 3 or 1 for a stated reason. Fixed at its first write under 8.0.0 (§5.8.2).
+
+### Execution Goal
+What a piece of Layer 3 work was trying to achieve (`ExecutionGoal`, §21 §15).
+
+### Execution Branch
+One planned approach to one goal (`ExecutionBranch`, §21 §15). Not a §19 branch: it creates no Episode structure.
+
+### Execution Fork
+Where Layer 3 work split into branches (`ExecutionFork`, §21 §15). Not a §19 fork.
+
+### Branch Outcome
+What became of an execution branch, who decided and why (`BranchOutcome`, §21 §16).
+
+### Execution Merge
+How a goal ended, and what its branches disagreed on (`ExecutionMerge`, §21 §16). Not a §19 merge.
+
+### Method Key
+A salted key that is equal for equal methods, so a repeated method can be recognised without revealing it (§21 §15).
+
+### Observation Declaration
+A writer's statement of what it observes and by which clocks, which decides what its times may be used to conclude (§21 §18).
+
 ## Alphabetical Index
 
 - **Adapter Failure Contract** — §16
+- **Adoption Record** — §19
 - **Amendment** — §17
 - **Anchor Commitment / Receipt** — §13
-- **ASTPAdapter / ASI** — §16
 - **Aside** — §11
+- **ASTPAdapter / ASI** — §16
 - **AttachmentNode** — §2
 - **Audit Record** — §9
+- **Author Commitment** — §19
 - **Branch / BranchPoint / BranchTerminus** — §11
+- **Branch Outcome** — §19
 - **Canonical Field Encoding** — §3
 - **Canonical JSON** — §3
 - **Capture Posture** — §18
@@ -572,10 +646,12 @@ Content lives behind `content_ref` and `salt_ref` (content plane). Hashes, entri
 - **Chain Proof** — §13
 - **Chain Verification** — §9
 - **Closure Record / Codicil** — §2
+- **Codicil Chain** — §19
 - **Cognitive Implementation Authority (CIA)** — §15
 - **CognitiveEdge** — §1
 - **CognitiveNode** — §1
 - **Coherence Fingerprint** — §11
+- **Committed Field** — §19
 - **Conformance Profile** — §16
 - **Conformance Test Vectors** — §16
 - **Conformance Tiers** — §14
@@ -604,14 +680,21 @@ Content lives behind `content_ref` and `salt_ref` (content plane). Hashes, entri
 - **Erasure Tombstone** — §18
 - **ExchangeEntry** — §2
 - **Exclusion Set** — §5
+- **Execution Branch** — §19
+- **Execution Evidence** — §19
+- **Execution Fork** — §19
+- **Execution Goal** — §19
+- **Execution Merge** — §19
 - **ExecutionNode** — §15
 - **Five-Test Gate** — §5
 - **Fork / ForkPoint** — §11
+- **Gap Record** — §19
 - **Governance rules (G-1 … G-40)** — §12
 - **Hash Chain** — §5
 - **HITLEventNode** — §2
 - **Inclusion Proof** — §5
 - **Key Hierarchy** — §13
+- **Late Result** — §19
 - **Late Seal** — §5
 - **Layer 1 / 2 / 3** — §4
 - **`leaf_hash`** — §3
@@ -621,14 +704,20 @@ Content lives behind `content_ref` and `salt_ref` (content plane). Hashes, entri
 - **MembershipRecord** — §14
 - **Merge / MergePoint** — §11
 - **Merkle Tree / Merkle Root** — §5
+- **Method Key** — §19
 - **Namespace Firewall** — §1
 - **`node_id`** — §3
 - **NodePayload** — §1
+- **Observation Declaration** — §19
+- **Opaque Identifier** — §19
 - **Orphan Recovery / ForkOrphanMarker** — §11
 - **Outermost Sealed Commitment** — §5
 - **`parent_node_id`** — §3
 - **Proof of Record** — §16
 - **Provided** — §18
+- **Provisional Window** — §19
+- **Reasoner Descriptor** — §19
+- **Reasoner Statement** — §19
 - **Rebalance Event** — §5
 - **Reference Implementation** — §16
 - **Reparenting Prohibition** — §12
@@ -636,20 +725,25 @@ Content lives behind `content_ref` and `salt_ref` (content plane). Hashes, entri
 - **Resolved Signal Order** — §5
 - **Resumption Isolation Rule** — §14
 - **Retrieval Audit Record** — §9
+- **Salt Identifier** — §19
 - **Salted Commitment** — §18
 - **Schema Version / `schema_version`** — §3, §17
 - **Seal** — §5
+- **Seal Version** — §19
 - **Sealed (property)** — §6
+- **Segment Excerpt** — §19
 - **SegmentNode** — §2
 - **Signal Manifest** — §5
 - **SignalNode** — §2
+- **Signature Renewal** — §19
+- **Signature Scheme** — §19
 - **SkillInvocation** — §15
 - **Soliloquy** — §11
 - **Specification Version** — §17
-- **Spine** — §5
 - **Spine Isolation (L3-I1)** — §15
 - **Spine Leaf Set** — §5
 - **Spine Tip Cache** — §5
+- **Spine** — §5
 - **`spine_root` / `sealed_chain_root`** — §3
 - **Structural Manifest** — §5
 - **Verifiability at Seal** — §18

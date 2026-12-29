@@ -40,12 +40,12 @@ OPEN_DOC_PATTERNS = [
 ]
 
 # Machine-readable assets served verbatim (not chunked or indexed): the pinned
-# expected digests every construction reproduces to. One file per protocol
-# version, vendored under its repository-relative path so versions never
-# collide: 5.0.0 seal-constructions, 6.0.0 context-commitment.
+# expected digests every construction reproduces to. Vendored under their
+# repository-relative paths, so versions never collide. Every JSON file under a
+# version is served: 8.0.0 added three with new names, and a list of names
+# would have left them out with nothing to report it.
 OPEN_ASSET_PATTERNS = [
-    "vectors/*/seal-constructions.json",
-    "vectors/*/context-commitment.json",
+    "vectors/*/*.json",
 ]
 
 # The project's licensing documents, served verbatim by get_license_terms and
@@ -178,10 +178,16 @@ def list_test_vector_files(protocol_dir: str | None = None) -> dict[str, str]:
     return found
 
 
-def load_test_vectors(version: str | None = None, protocol_dir: str | None = None) -> dict:
-    """The vector file for ``version`` (default: the newest available), parsed,
+def load_test_vectors(version: str | None = None, protocol_dir: str | None = None, name: str | None = None) -> dict:
+    """A vector file for ``version`` (default: the newest available), parsed,
     with its path and SHA-256 so an adopter can cite exactly what they checked
-    against. Raises ``FileNotFoundError`` with the versions on offer otherwise."""
+    against.
+
+    A version may have several files. Without a ``name`` such a version returns
+    the list of them, each with its digest and top-level keys, and no
+    ``vectors``: together they are too large for one answer, and picking one
+    would hide the others. Raises ``FileNotFoundError`` with what is on offer
+    when nothing matches."""
     import hashlib
     import json
 
@@ -190,13 +196,34 @@ def load_test_vectors(version: str | None = None, protocol_dir: str | None = Non
     if not versions:
         raise FileNotFoundError("no test-vector files in the corpus; vendor them with scripts/vendor_corpus.py")
     chosen = version or versions[-1]
-    matches = sorted(rel for rel in files if rel.split("/")[1] == chosen)
-    if not matches:
+    of_version = {_vector_name(rel): rel for rel in sorted(files) if rel.split("/")[1] == chosen}
+    if not of_version:
         raise FileNotFoundError(f"no vectors for {chosen!r}; available: {versions}")
-    rel = matches[0]
-    raw = open(files[rel], "rb").read()
-    return {"path": rel, "version": chosen, "sha256": hashlib.sha256(raw).hexdigest(),
-            "available_versions": versions, "vectors": json.loads(raw)}
+    head = {"version": chosen, "available_versions": versions}
+
+    def read(rel: str) -> tuple[dict, dict]:
+        with open(files[rel], "rb") as handle:
+            raw = handle.read()
+        return {"path": rel, "sha256": hashlib.sha256(raw).hexdigest()}, json.loads(raw)
+
+    if name is None and len(of_version) > 1:
+        listed = []
+        for key, rel in of_version.items():
+            cite, data = read(rel)
+            listed.append({"name": key, **cite, "contents": list(data)})
+        return {**head, "files": listed,
+                "note": f"{chosen} has {len(listed)} vector files; ask for one by name, e.g. name={listed[0]['name']!r}"}
+    wanted = _vector_name(name) if name else next(iter(of_version))
+    if wanted not in of_version:
+        raise FileNotFoundError(f"no vector file {name!r} for {chosen!r}; available: {list(of_version)}")
+    cite, data = read(of_version[wanted])
+    return {**cite, **head, "name": wanted, "available_names": list(of_version), "vectors": data}
+
+
+def _vector_name(path_or_name: str) -> str:
+    """``vectors/8.0.0/layer3.json``, ``layer3.json`` and ``layer3`` are all ``layer3``."""
+    base = path_or_name.strip().rsplit("/", 1)[-1]
+    return base[:-5] if base.endswith(".json") else base
 
 
 def list_verbatim_files(protocol_dir: str | None = None) -> dict[str, str]:
